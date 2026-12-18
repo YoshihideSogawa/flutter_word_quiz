@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:word_quiz/model/monster_series.dart';
 import 'package:word_quiz/model/quiz_info.dart';
 import 'package:word_quiz/model/quiz_page_info.dart';
@@ -32,6 +32,9 @@ import '../../../mock/mock_box_data.dart';
 
 void main() {
   testWidgets('切り替えモード/Daily/started', (tester) async {
+    const padding = FakeViewPadding(left: 24, right: 28, bottom: 36);
+    tester.view.padding = padding;
+    addTearDown(tester.view.resetPadding);
     const quizType = QuizTypes.daily;
     final quizPageInfo = ValueNotifier(
       const QuizPageInfo(normalKeyboard: false),
@@ -86,6 +89,23 @@ void main() {
     expect(find.byType(WordKeyboard), findsOneWidget);
     expect(find.byType(EnterButton), findsOneWidget);
     expect(find.byType(QuizFooterInfo), findsOneWidget);
+
+    final scrollView = find.descendant(
+      of: find.byType(WordQuizLayout),
+      matching: find.byType(SingleChildScrollView),
+    );
+    final viewport = tester.getRect(scrollView);
+    final screen = tester.getRect(find.byType(Scaffold));
+    final scale = tester.view.devicePixelRatio;
+    expect(viewport.left, closeTo(screen.left + padding.left / scale, 0.001));
+    expect(
+      viewport.right,
+      closeTo(screen.right - padding.right / scale, 0.001),
+    );
+    expect(
+      viewport.bottom,
+      closeTo(screen.bottom - padding.bottom / scale, 0.001),
+    );
   });
 
   testWidgets('全表示/Daily/started', (tester) async {

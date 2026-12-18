@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 
 /// アプリのPlatform判定を行います。(テスト可能にした)
 class AppPlatform {

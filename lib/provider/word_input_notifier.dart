@@ -4,6 +4,7 @@ import 'package:word_quiz/logic/word_checker.dart';
 import 'package:word_quiz/model/quiz_process_type.dart';
 import 'package:word_quiz/model/quiz_type.dart';
 import 'package:word_quiz/model/word_input.dart';
+import 'package:word_quiz/provider/keep_alive_during.dart';
 import 'package:word_quiz/provider/quiz_info_notifier.dart';
 import 'package:word_quiz/repository/monster_list_repository.dart';
 import 'package:word_quiz/repository/quiz/word_input_repository.dart';
@@ -23,7 +24,7 @@ class WordInputNotifier extends _$WordInputNotifier {
   }
 
   /// 1文字入力します。
-  Future<void> inputWord(String text) async {
+  Future<void> inputWord(String text) => ref.keepAliveDuring(() async {
     // TODO(sogawa): 暫定対応
     await future;
 
@@ -49,10 +50,10 @@ class WordInputNotifier extends _$WordInputNotifier {
     await ref
         .read(wordInputRepositoryProvider(quizType).notifier)
         .saveWordInput(newValue);
-  }
+  });
 
   /// 1文字削除します。
-  Future<void> deleteWord() async {
+  Future<void> deleteWord() => ref.keepAliveDuring(() async {
     // TODO(sogawa): 暫定対応
     await future;
     final wordInput = state.value!;
@@ -63,18 +64,22 @@ class WordInputNotifier extends _$WordInputNotifier {
       return;
     }
 
-    currentInputWords.removeLast();
+    final wordsList = [...wordInput.wordsList];
+    wordsList[wordInput.inputIndex] = currentInputWords.sublist(
+      0,
+      currentInputWords.length - 1,
+    );
 
-    final newValue = wordInput.copyWith(wordsList: wordInput.wordsList);
+    final newValue = wordInput.copyWith(wordsList: wordsList);
 
     // WorInputの保存
     await ref
         .read(wordInputRepositoryProvider(quizType).notifier)
         .saveWordInput(newValue);
-  }
+  });
 
   /// 確定を行います。
-  Future<SubmitResult> submit() async {
+  Future<SubmitResult> submit() => ref.keepAliveDuring(() async {
     final wordInput = state.value!;
     final quizInfo = await ref.read(quizInfoNotifierProvider(quizType).future);
 
@@ -115,7 +120,7 @@ class WordInputNotifier extends _$WordInputNotifier {
         .saveWordInput(nextState);
 
     return SubmitResult.success;
-  }
+  });
 }
 
 /// 確定を行った後の結果

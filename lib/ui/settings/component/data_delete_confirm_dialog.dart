@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// データ削除確認ダイアログです。
 Future<bool?> showDataDeleteDialog(BuildContext context, String contentText) {

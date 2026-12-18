@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'quiz_page_info.dart';
@@ -9,6 +9,7 @@ part of 'quiz_page_info.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -27,23 +28,29 @@ $QuizPageInfoCopyWith<QuizPageInfo> get copyWith => _$QuizPageInfoCopyWithImpl<Q
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  final _this = this as QuizPageInfo;
   properties
     ..add(DiagnosticsProperty('type', 'QuizPageInfo'))
-    ..add(DiagnosticsProperty('showAnswer', showAnswer))..add(DiagnosticsProperty('showStatistics', showStatistics))..add(DiagnosticsProperty('normalKeyboard', normalKeyboard))..add(DiagnosticsProperty('showQuizSelection', showQuizSelection))..add(DiagnosticsProperty('showResult', showResult))..add(DiagnosticsProperty('showQuizChanged', showQuizChanged));
+    ..add(DiagnosticsProperty('showAnswer', _this.showAnswer))..add(DiagnosticsProperty('showStatistics', _this.showStatistics))..add(DiagnosticsProperty('normalKeyboard', _this.normalKeyboard))..add(DiagnosticsProperty('showQuizSelection', _this.showQuizSelection))..add(DiagnosticsProperty('showResult', _this.showResult))..add(DiagnosticsProperty('showQuizChanged', _this.showQuizChanged));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is QuizPageInfo&&(identical(other.showAnswer, showAnswer) || other.showAnswer == showAnswer)&&(identical(other.showStatistics, showStatistics) || other.showStatistics == showStatistics)&&(identical(other.normalKeyboard, normalKeyboard) || other.normalKeyboard == normalKeyboard)&&(identical(other.showQuizSelection, showQuizSelection) || other.showQuizSelection == showQuizSelection)&&(identical(other.showResult, showResult) || other.showResult == showResult)&&(identical(other.showQuizChanged, showQuizChanged) || other.showQuizChanged == showQuizChanged));
+  final _this = this as QuizPageInfo;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is QuizPageInfo&&(identical(other.showAnswer, _this.showAnswer) || other.showAnswer == _this.showAnswer)&&(identical(other.showStatistics, _this.showStatistics) || other.showStatistics == _this.showStatistics)&&(identical(other.normalKeyboard, _this.normalKeyboard) || other.normalKeyboard == _this.normalKeyboard)&&(identical(other.showQuizSelection, _this.showQuizSelection) || other.showQuizSelection == _this.showQuizSelection)&&(identical(other.showResult, _this.showResult) || other.showResult == _this.showResult)&&(identical(other.showQuizChanged, _this.showQuizChanged) || other.showQuizChanged == _this.showQuizChanged));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,showAnswer,showStatistics,normalKeyboard,showQuizSelection,showResult,showQuizChanged);
+int get hashCode {
+  final _this = this as QuizPageInfo;
+  return Object.hash(runtimeType,_this.showAnswer,_this.showStatistics,_this.normalKeyboard,_this.showQuizSelection,_this.showResult,_this.showQuizChanged);
+}
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'QuizPageInfo(showAnswer: $showAnswer, showStatistics: $showStatistics, normalKeyboard: $normalKeyboard, showQuizSelection: $showQuizSelection, showResult: $showResult, showQuizChanged: $showQuizChanged)';
+  final _this = this as QuizPageInfo;
+  return 'QuizPageInfo(showAnswer: ${_this.showAnswer}, showStatistics: ${_this.showStatistics}, normalKeyboard: ${_this.normalKeyboard}, showQuizSelection: ${_this.showQuizSelection}, showResult: ${_this.showResult}, showQuizChanged: ${_this.showQuizChanged})';
 }
 
 
@@ -72,7 +79,7 @@ class _$QuizPageInfoCopyWithImpl<$Res>
 /// Create a copy of QuizPageInfo
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? showAnswer = null,Object? showStatistics = null,Object? normalKeyboard = null,Object? showQuizSelection = null,Object? showResult = null,Object? showQuizChanged = null,}) {
-  return _then(_self.copyWith(
+  return _then(QuizPageInfo(
 showAnswer: null == showAnswer ? _self.showAnswer : showAnswer // ignore: cast_nullable_to_non_nullable
 as bool,showStatistics: null == showStatistics ? _self.showStatistics : showStatistics // ignore: cast_nullable_to_non_nullable
 as bool,normalKeyboard: null == normalKeyboard ? _self.normalKeyboard : normalKeyboard // ignore: cast_nullable_to_non_nullable
@@ -242,23 +249,25 @@ Map<String, dynamic> toJson() {
 }
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
+    properties
     ..add(DiagnosticsProperty('type', 'QuizPageInfo'))
     ..add(DiagnosticsProperty('showAnswer', showAnswer))..add(DiagnosticsProperty('showStatistics', showStatistics))..add(DiagnosticsProperty('normalKeyboard', normalKeyboard))..add(DiagnosticsProperty('showQuizSelection', showQuizSelection))..add(DiagnosticsProperty('showResult', showResult))..add(DiagnosticsProperty('showQuizChanged', showQuizChanged));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _QuizPageInfo&&(identical(other.showAnswer, showAnswer) || other.showAnswer == showAnswer)&&(identical(other.showStatistics, showStatistics) || other.showStatistics == showStatistics)&&(identical(other.normalKeyboard, normalKeyboard) || other.normalKeyboard == normalKeyboard)&&(identical(other.showQuizSelection, showQuizSelection) || other.showQuizSelection == showQuizSelection)&&(identical(other.showResult, showResult) || other.showResult == showResult)&&(identical(other.showQuizChanged, showQuizChanged) || other.showQuizChanged == showQuizChanged));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _QuizPageInfo&&(identical(other.showAnswer, showAnswer) || other.showAnswer == showAnswer)&&(identical(other.showStatistics, showStatistics) || other.showStatistics == showStatistics)&&(identical(other.normalKeyboard, normalKeyboard) || other.normalKeyboard == normalKeyboard)&&(identical(other.showQuizSelection, showQuizSelection) || other.showQuizSelection == showQuizSelection)&&(identical(other.showResult, showResult) || other.showResult == showResult)&&(identical(other.showQuizChanged, showQuizChanged) || other.showQuizChanged == showQuizChanged));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,showAnswer,showStatistics,normalKeyboard,showQuizSelection,showResult,showQuizChanged);
+int get hashCode {
+    return Object.hash(runtimeType,showAnswer,showStatistics,normalKeyboard,showQuizSelection,showResult,showQuizChanged);
+}
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'QuizPageInfo(showAnswer: $showAnswer, showStatistics: $showStatistics, normalKeyboard: $normalKeyboard, showQuizSelection: $showQuizSelection, showResult: $showResult, showQuizChanged: $showQuizChanged)';
+    return 'QuizPageInfo(showAnswer: $showAnswer, showStatistics: $showStatistics, normalKeyboard: $normalKeyboard, showQuizSelection: $showQuizSelection, showResult: $showResult, showQuizChanged: $showQuizChanged)';
 }
 
 

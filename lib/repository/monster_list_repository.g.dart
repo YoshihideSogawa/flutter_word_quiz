@@ -6,24 +6,55 @@ part of 'monster_list_repository.dart';
 // RiverpodGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// [Monster]データに関するRepositoryです。
+
+@ProviderFor(MonsterListRepository)
+final monsterListRepositoryProvider = MonsterListRepositoryProvider._();
+
+/// [Monster]データに関するRepositoryです。
+final class MonsterListRepositoryProvider
+    extends $AsyncNotifierProvider<MonsterListRepository, List<Monster>> {
+  /// [Monster]データに関するRepositoryです。
+  MonsterListRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'monsterListRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$monsterListRepositoryHash();
+
+  @$internal
+  @override
+  MonsterListRepository create() => MonsterListRepository();
+}
+
 String _$monsterListRepositoryHash() =>
     r'63b4115c27f51ae727757b1fcdaac788a527dd11';
 
 /// [Monster]データに関するRepositoryです。
-///
-/// Copied from [MonsterListRepository].
-@ProviderFor(MonsterListRepository)
-final monsterListRepositoryProvider =
-    AsyncNotifierProvider<MonsterListRepository, List<Monster>>.internal(
-      MonsterListRepository.new,
-      name: r'monsterListRepositoryProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$monsterListRepositoryHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
 
-typedef _$MonsterListRepository = AsyncNotifier<List<Monster>>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+abstract class _$MonsterListRepository extends $AsyncNotifier<List<Monster>> {
+  FutureOr<List<Monster>> build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<List<Monster>>, List<Monster>>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<List<Monster>>, List<Monster>>,
+              AsyncValue<List<Monster>>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}

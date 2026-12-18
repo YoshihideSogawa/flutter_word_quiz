@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:word_quiz/repository/app_property/parental_control_repository.dart';
 import 'package:word_quiz/routing/routes.dart';
@@ -19,7 +19,7 @@ class ShareButton extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final isParentalControl = ref
         .watch(parentalControlRepositoryProvider)
-        .valueOrNull;
+        .value;
 
     return ElevatedButton.icon(
       key: const Key('share_button'),

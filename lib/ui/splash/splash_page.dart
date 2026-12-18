@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:word_quiz/model/splash_page_info.dart';
 import 'package:word_quiz/provider/splash_page_notifier.dart';
 import 'package:word_quiz/routing/routes.dart';
@@ -18,7 +18,7 @@ class SplashPage extends ConsumerWidget {
     const emptyWidget = Scaffold(body: SizedBox.shrink());
 
     ref.listen(splashPageNotifierProvider, (previous, next) {
-      if (next.valueOrNull != null) {
+      if (next.value != null) {
         launchPage(context, next.value!);
       }
     });

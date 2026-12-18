@@ -6,24 +6,55 @@ part of 'parental_control_repository.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$parentalControlRepositoryHash() =>
-    r'c4665f286a0c180e83d0a9461abb4ae7e2b37c14';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// ペアレンタルコントロールを更新します。
+
+@ProviderFor(ParentalControlRepository)
+final parentalControlRepositoryProvider = ParentalControlRepositoryProvider._();
 
 /// ペアレンタルコントロールを更新します。
-///
-/// Copied from [ParentalControlRepository].
-@ProviderFor(ParentalControlRepository)
-final parentalControlRepositoryProvider =
-    AutoDisposeAsyncNotifierProvider<ParentalControlRepository, bool>.internal(
-      ParentalControlRepository.new,
-      name: r'parentalControlRepositoryProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$parentalControlRepositoryHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+final class ParentalControlRepositoryProvider
+    extends $AsyncNotifierProvider<ParentalControlRepository, bool> {
+  /// ペアレンタルコントロールを更新します。
+  ParentalControlRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'parentalControlRepositoryProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
-typedef _$ParentalControlRepository = AutoDisposeAsyncNotifier<bool>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+  @override
+  String debugGetCreateSourceHash() => _$parentalControlRepositoryHash();
+
+  @$internal
+  @override
+  ParentalControlRepository create() => ParentalControlRepository();
+}
+
+String _$parentalControlRepositoryHash() =>
+    r'd5a2cddb3ae65d1b70223cce4683c770f9318406';
+
+/// ペアレンタルコントロールを更新します。
+
+abstract class _$ParentalControlRepository extends $AsyncNotifier<bool> {
+  FutureOr<bool> build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<bool>, bool>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<bool>, bool>,
+              AsyncValue<bool>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}

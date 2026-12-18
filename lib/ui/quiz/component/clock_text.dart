@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:word_quiz/logic/date_utils.dart';
 
 /// 問題が変わるまでの時間表示を行います。

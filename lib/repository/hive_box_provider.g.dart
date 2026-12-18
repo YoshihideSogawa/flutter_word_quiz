@@ -6,155 +6,88 @@ part of 'hive_box_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$hiveBoxHash() => r'e8bc4b7be4bbc41a069ec94ea73154ec9306b2de';
-
-/// Copied from Dart SDK
-class _SystemHash {
-  _SystemHash._();
-
-  static int combine(int hash, int value) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + value);
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x0007ffff & hash) << 10));
-    return hash ^ (hash >> 6);
-  }
-
-  static int finish(int hash) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x03ffffff & hash) << 3));
-    // ignore: parameter_assignments
-    hash = hash ^ (hash >> 11);
-    return 0x1fffffff & (hash + ((0x00003fff & hash) << 15));
-  }
-}
-
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 /// [Box]を取得します。
-///
-/// Copied from [hiveBox].
+
 @ProviderFor(hiveBox)
-const hiveBoxProvider = HiveBoxFamily();
+final hiveBoxProvider = HiveBoxFamily._();
 
 /// [Box]を取得します。
-///
-/// Copied from [hiveBox].
-class HiveBoxFamily extends Family<AsyncValue<Box<dynamic>>> {
-  /// [Box]を取得します。
-  ///
-  /// Copied from [hiveBox].
-  const HiveBoxFamily();
 
+final class HiveBoxProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<Box<dynamic>>,
+          Box<dynamic>,
+          FutureOr<Box<dynamic>>
+        >
+    with $FutureModifier<Box<dynamic>>, $FutureProvider<Box<dynamic>> {
   /// [Box]を取得します。
-  ///
-  /// Copied from [hiveBox].
-  HiveBoxProvider call(String boxName) {
-    return HiveBoxProvider(boxName);
+  HiveBoxProvider._({
+    required HiveBoxFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'hiveBoxProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$hiveBoxHash();
+
+  @override
+  String toString() {
+    return r'hiveBoxProvider'
+        ''
+        '($argument)';
   }
 
+  @$internal
   @override
-  HiveBoxProvider getProviderOverride(covariant HiveBoxProvider provider) {
-    return call(provider.boxName);
-  }
-
-  static const Iterable<ProviderOrFamily>? _dependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
-
-  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
+  $FutureProviderElement<Box<dynamic>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
 
   @override
-  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
-      _allTransitiveDependencies;
-
-  @override
-  String? get name => r'hiveBoxProvider';
-}
-
-/// [Box]を取得します。
-///
-/// Copied from [hiveBox].
-class HiveBoxProvider extends AutoDisposeFutureProvider<Box<dynamic>> {
-  /// [Box]を取得します。
-  ///
-  /// Copied from [hiveBox].
-  HiveBoxProvider(String boxName)
-    : this._internal(
-        (ref) => hiveBox(ref as HiveBoxRef, boxName),
-        from: hiveBoxProvider,
-        name: r'hiveBoxProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$hiveBoxHash,
-        dependencies: HiveBoxFamily._dependencies,
-        allTransitiveDependencies: HiveBoxFamily._allTransitiveDependencies,
-        boxName: boxName,
-      );
-
-  HiveBoxProvider._internal(
-    super._createNotifier, {
-    required super.name,
-    required super.dependencies,
-    required super.allTransitiveDependencies,
-    required super.debugGetCreateSourceHash,
-    required super.from,
-    required this.boxName,
-  }) : super.internal();
-
-  final String boxName;
-
-  @override
-  Override overrideWith(
-    FutureOr<Box<dynamic>> Function(HiveBoxRef provider) create,
-  ) {
-    return ProviderOverride(
-      origin: this,
-      override: HiveBoxProvider._internal(
-        (ref) => create(ref as HiveBoxRef),
-        from: from,
-        name: null,
-        dependencies: null,
-        allTransitiveDependencies: null,
-        debugGetCreateSourceHash: null,
-        boxName: boxName,
-      ),
-    );
-  }
-
-  @override
-  AutoDisposeFutureProviderElement<Box<dynamic>> createElement() {
-    return _HiveBoxProviderElement(this);
+  FutureOr<Box<dynamic>> create(Ref ref) {
+    final argument = this.argument as String;
+    return hiveBox(ref, argument);
   }
 
   @override
   bool operator ==(Object other) {
-    return other is HiveBoxProvider && other.boxName == boxName;
+    return other is HiveBoxProvider && other.argument == argument;
   }
 
   @override
   int get hashCode {
-    var hash = _SystemHash.combine(0, runtimeType.hashCode);
-    hash = _SystemHash.combine(hash, boxName.hashCode);
-
-    return _SystemHash.finish(hash);
+    return argument.hashCode;
   }
 }
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-mixin HiveBoxRef on AutoDisposeFutureProviderRef<Box<dynamic>> {
-  /// The parameter `boxName` of this provider.
-  String get boxName;
-}
+String _$hiveBoxHash() => r'e8bc4b7be4bbc41a069ec94ea73154ec9306b2de';
 
-class _HiveBoxProviderElement
-    extends AutoDisposeFutureProviderElement<Box<dynamic>>
-    with HiveBoxRef {
-  _HiveBoxProviderElement(super.provider);
+/// [Box]を取得します。
+
+final class HiveBoxFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<Box<dynamic>>, String> {
+  HiveBoxFamily._()
+    : super(
+        retry: null,
+        name: r'hiveBoxProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// [Box]を取得します。
+
+  HiveBoxProvider call(String boxName) =>
+      HiveBoxProvider._(argument: boxName, from: this);
 
   @override
-  String get boxName => (origin as HiveBoxProvider).boxName;
+  String toString() => r'hiveBoxProvider';
 }
-
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

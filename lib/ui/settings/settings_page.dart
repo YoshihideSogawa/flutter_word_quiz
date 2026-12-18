@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:word_quiz/model/monster_series.dart';
 import 'package:word_quiz/model/quiz_range.dart';
 import 'package:word_quiz/model/quiz_type.dart';
@@ -17,34 +17,37 @@ class SettingsPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final inputTypeNotifier = ref.watch(inputTypeRepositoryProvider);
     final quizRangeNotifier = ref.watch(quizRangeRepositoryProvider);
-    final inputType = inputTypeNotifier.valueOrNull;
-    final quizRange = quizRangeNotifier.valueOrNull;
+    final inputType = inputTypeNotifier.value;
+    final quizRange = quizRangeNotifier.value;
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.black38,
         title: const Text('せってい'),
       ),
-      body: ListView(
-        children: [
-          ListTile(
-            title: const Text('にゅうりょくタイプ'),
-            subtitle: Text(_inputTypeTitle(inputType)),
-            onTap: () => _onTapInputType(context, ref, inputType),
-          ),
-          ListTile(
-            title: const Text('もんだいのはんい'),
-            subtitle: Text(quizRange?.displayName ?? ''),
-            onTap: () => _onTapQuizRange(context, ref, quizRange),
-          ),
-          ListTile(
-            title: const Text('「きょうのもんだい」のデータをけす'),
-            onTap: () => _onTapDeleteDailyData(context, ref),
-          ),
-          ListTile(
-            title: const Text('「いっぱいやる」のデータをけす'),
-            onTap: () => _onTapDeleteEndlessData(context, ref),
-          ),
-        ],
+      body: SafeArea(
+        top: false,
+        child: ListView(
+          children: [
+            ListTile(
+              title: const Text('にゅうりょくタイプ'),
+              subtitle: Text(_inputTypeTitle(inputType)),
+              onTap: () => _onTapInputType(context, ref, inputType),
+            ),
+            ListTile(
+              title: const Text('もんだいのはんい'),
+              subtitle: Text(quizRange?.displayName ?? ''),
+              onTap: () => _onTapQuizRange(context, ref, quizRange),
+            ),
+            ListTile(
+              title: const Text('「きょうのもんだい」のデータをけす'),
+              onTap: () => _onTapDeleteDailyData(context, ref),
+            ),
+            ListTile(
+              title: const Text('「いっぱいやる」のデータをけす'),
+              onTap: () => _onTapDeleteEndlessData(context, ref),
+            ),
+          ],
+        ),
       ),
     );
   }

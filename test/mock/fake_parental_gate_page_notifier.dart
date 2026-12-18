@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:word_quiz/model/parental_gate_page_info.dart';
 import 'package:word_quiz/provider/parental_gate_page_notifier.dart';
 

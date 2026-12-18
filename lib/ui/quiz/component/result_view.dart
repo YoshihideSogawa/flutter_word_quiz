@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:word_quiz/constant/app_properties.dart';
 import 'package:word_quiz/model/quiz_info.dart';
 import 'package:word_quiz/model/quiz_page_info.dart';
@@ -24,7 +24,7 @@ class ResultView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final quizType = QuizType.of(context).quizType;
-    final quizInfo = ref.watch(quizInfoNotifierProvider(quizType)).valueOrNull;
+    final quizInfo = ref.watch(quizInfoNotifierProvider(quizType)).value;
     final statistics = ref.watch(statisticsNotifierProvider(quizType));
     return QuizDialog(
       onTap: () {
@@ -107,7 +107,7 @@ class _ResultText extends ConsumerWidget {
 
   /// サブタイトルを取得します。
   String _subTitle(WidgetRef ref, QuizTypes quizType) {
-    final quizInfo = ref.watch(quizInfoNotifierProvider(quizType)).valueOrNull;
+    final quizInfo = ref.watch(quizInfoNotifierProvider(quizType)).value;
     if (quizInfo?.quizProcess == QuizProcessType.success) {
       return 'れんさちゅう';
     }
@@ -122,7 +122,7 @@ class _ResultText extends ConsumerWidget {
 
   /// 連鎖テキストを構築します。
   Widget _buildChainText(WidgetRef ref, QuizTypes quizType) {
-    final quizInfo = ref.watch(quizInfoNotifierProvider(quizType)).valueOrNull;
+    final quizInfo = ref.watch(quizInfoNotifierProvider(quizType)).value;
     final statistics = ref.watch(statisticsNotifierProvider(quizType));
     if (!statistics.hasValue) {
       return const SizedBox.shrink();
@@ -145,7 +145,7 @@ class _ResultDetail extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final quizType = QuizType.of(context).quizType;
-    final quizInfo = ref.watch(quizInfoNotifierProvider(quizType)).valueOrNull;
+    final quizInfo = ref.watch(quizInfoNotifierProvider(quizType)).value;
     return Column(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
@@ -185,7 +185,7 @@ class _ActionButtons extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final quizType = QuizType.of(context).quizType;
-    final quizInfo = ref.watch(quizInfoNotifierProvider(quizType)).valueOrNull;
+    final quizInfo = ref.watch(quizInfoNotifierProvider(quizType)).value;
 
     // 成功時はつぎに進むボタンを用意する
     if (quizInfo?.quizProcess == QuizProcessType.success) {

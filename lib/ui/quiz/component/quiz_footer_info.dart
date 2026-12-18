@@ -1,8 +1,8 @@
 import 'package:clock/clock.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:word_quiz/model/quiz_process_type.dart';
 import 'package:word_quiz/model/quiz_type.dart';
 import 'package:word_quiz/provider/quiz_info_notifier.dart';
@@ -16,7 +16,7 @@ class QuizFooterInfo extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final quizType = QuizType.of(context).quizType;
-    final quizInfo = ref.watch(quizInfoNotifierProvider(quizType)).valueOrNull;
+    final quizInfo = ref.watch(quizInfoNotifierProvider(quizType)).value;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8),
       child: Row(
@@ -48,14 +48,14 @@ class QuizFooterInfo extends HookConsumerWidget {
       return const SizedBox.shrink();
     }
 
-    final quizInfo = ref.watch(quizInfoNotifierProvider(quizType)).valueOrNull;
+    final quizInfo = ref.watch(quizInfoNotifierProvider(quizType)).value;
     if (quizInfo?.quizProcess == QuizProcessType.none) {
       return const SizedBox.shrink();
     }
 
     final statistics = ref
         .watch(statisticsNotifierProvider(quizType))
-        .valueOrNull;
+        .value;
     final String chainLabel;
     if (quizInfo?.quizProcess == QuizProcessType.quit ||
         quizInfo?.quizProcess == QuizProcessType.failure) {

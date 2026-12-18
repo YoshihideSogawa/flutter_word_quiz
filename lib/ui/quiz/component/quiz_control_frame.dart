@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// 問題の操作系の共通フレームです。
 class QuizControlFrame extends StatelessWidget {

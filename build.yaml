@@ -1,0 +1,7 @@
+targets:
+  $default:
+    builders:
+      riverpod_generator:
+        options:
+          # Keep the existing names of generated providers.
+          provider_name_strip_pattern: ''

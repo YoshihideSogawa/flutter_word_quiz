@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// クイズ終了ダイアログを表示します。
 Future<bool> showQuitQuizDialog({

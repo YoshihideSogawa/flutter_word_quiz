@@ -1,5 +1,7 @@
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoLocalizations;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:word_quiz/model/quiz_type.dart';
 import 'package:word_quiz/model/settings_input_type.dart';
 import 'package:word_quiz/ui/quiz/quiz_page.dart';
@@ -23,6 +25,12 @@ void main() {
 
     await tester.pumpAndSettle();
 
-    expect(find.byType(QuizPage), findsOneWidget);
+    final quizPage = find.byType(QuizPage);
+    expect(quizPage, findsOneWidget);
+
+    final context = tester.element(quizPage);
+    expect(Localizations.localeOf(context), const Locale('ja', 'JP'));
+    expect(MaterialLocalizations.of(context).closeButtonLabel, '閉じる');
+    expect(CupertinoLocalizations.of(context).todayLabel, '今日');
   });
 }

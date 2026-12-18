@@ -22,11 +22,12 @@
 コードレビュー、Issues、Pull requestsについては受け付けております。ぜひよろしくおねがいします。
 
 ## 開発環境
-- Flutter : 3.16.0
-- Dart : 3.2.0
-- Android Studio : 2022.3.1
-- Xcode : 15.0.1
-- fvm : 2.4.1
+
+- Flutter 3.50.3（Dart 3.14.3、FVM で管理）
+- Android は Gradle 9.5.0、AGP 9.3.1、JDK 17 以上
+- iOS 15.0 以上。Xcode 27.2 で検証し、プラグインは Swift Package Manager で管理
+
+`fvm install` で SDK を取得し、`fvm flutter pub get` で依存関係をセットアップします。
 
 ## Special Thanks
 オープンソースにあたり、レビューをしていただきました。ありがとうございます。

@@ -6,24 +6,55 @@ part of 'quiz_range_repository.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$quizRangeRepositoryHash() =>
-    r'80c7ca09f947e8d8e08f8d913f303eff2fd4332d';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// クイズの出題範囲の処理を行います。
+
+@ProviderFor(QuizRangeRepository)
+final quizRangeRepositoryProvider = QuizRangeRepositoryProvider._();
 
 /// クイズの出題範囲の処理を行います。
-///
-/// Copied from [QuizRangeRepository].
-@ProviderFor(QuizRangeRepository)
-final quizRangeRepositoryProvider =
-    AutoDisposeAsyncNotifierProvider<QuizRangeRepository, QuizRange>.internal(
-      QuizRangeRepository.new,
-      name: r'quizRangeRepositoryProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$quizRangeRepositoryHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+final class QuizRangeRepositoryProvider
+    extends $AsyncNotifierProvider<QuizRangeRepository, QuizRange> {
+  /// クイズの出題範囲の処理を行います。
+  QuizRangeRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'quizRangeRepositoryProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
-typedef _$QuizRangeRepository = AutoDisposeAsyncNotifier<QuizRange>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+  @override
+  String debugGetCreateSourceHash() => _$quizRangeRepositoryHash();
+
+  @$internal
+  @override
+  QuizRangeRepository create() => QuizRangeRepository();
+}
+
+String _$quizRangeRepositoryHash() =>
+    r'e50af69704d56d0d4c6cea435f32d65dcff4c9e1';
+
+/// クイズの出題範囲の処理を行います。
+
+abstract class _$QuizRangeRepository extends $AsyncNotifier<QuizRange> {
+  FutureOr<QuizRange> build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<QuizRange>, QuizRange>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<QuizRange>, QuizRange>,
+              AsyncValue<QuizRange>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}

@@ -34,7 +34,9 @@ class StatisticsRepository extends _$StatisticsRepository {
 
     final quizBox = await ref.watch(hiveBoxProvider(quizType.boxName).future);
     await quizBox.put(statisticsKey, jsonEncode(statistics));
-    ref.invalidateSelf();
+    if (ref.mounted) {
+      ref.invalidateSelf();
+    }
   }
 }
 

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'quiz_info.dart';
@@ -9,6 +9,7 @@ part of 'quiz_info.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -27,23 +28,29 @@ $QuizInfoCopyWith<QuizInfo> get copyWith => _$QuizInfoCopyWithImpl<QuizInfo>(thi
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  final _this = this as QuizInfo;
   properties
     ..add(DiagnosticsProperty('type', 'QuizInfo'))
-    ..add(DiagnosticsProperty('answer', answer))..add(DiagnosticsProperty('maxAnswer', maxAnswer))..add(DiagnosticsProperty('quizType', quizType))..add(DiagnosticsProperty('quizProcess', quizProcess))..add(DiagnosticsProperty('quizRange', quizRange))..add(DiagnosticsProperty('seedText', seedText))..add(DiagnosticsProperty('playDate', playDate));
+    ..add(DiagnosticsProperty('answer', _this.answer))..add(DiagnosticsProperty('maxAnswer', _this.maxAnswer))..add(DiagnosticsProperty('quizType', _this.quizType))..add(DiagnosticsProperty('quizProcess', _this.quizProcess))..add(DiagnosticsProperty('quizRange', _this.quizRange))..add(DiagnosticsProperty('seedText', _this.seedText))..add(DiagnosticsProperty('playDate', _this.playDate));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is QuizInfo&&(identical(other.answer, answer) || other.answer == answer)&&(identical(other.maxAnswer, maxAnswer) || other.maxAnswer == maxAnswer)&&(identical(other.quizType, quizType) || other.quizType == quizType)&&(identical(other.quizProcess, quizProcess) || other.quizProcess == quizProcess)&&(identical(other.quizRange, quizRange) || other.quizRange == quizRange)&&(identical(other.seedText, seedText) || other.seedText == seedText)&&(identical(other.playDate, playDate) || other.playDate == playDate));
+  final _this = this as QuizInfo;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is QuizInfo&&(identical(other.answer, _this.answer) || other.answer == _this.answer)&&(identical(other.maxAnswer, _this.maxAnswer) || other.maxAnswer == _this.maxAnswer)&&(identical(other.quizType, _this.quizType) || other.quizType == _this.quizType)&&(identical(other.quizProcess, _this.quizProcess) || other.quizProcess == _this.quizProcess)&&(identical(other.quizRange, _this.quizRange) || other.quizRange == _this.quizRange)&&(identical(other.seedText, _this.seedText) || other.seedText == _this.seedText)&&(identical(other.playDate, _this.playDate) || other.playDate == _this.playDate));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,answer,maxAnswer,quizType,quizProcess,quizRange,seedText,playDate);
+int get hashCode {
+  final _this = this as QuizInfo;
+  return Object.hash(runtimeType,_this.answer,_this.maxAnswer,_this.quizType,_this.quizProcess,_this.quizRange,_this.seedText,_this.playDate);
+}
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'QuizInfo(answer: $answer, maxAnswer: $maxAnswer, quizType: $quizType, quizProcess: $quizProcess, quizRange: $quizRange, seedText: $seedText, playDate: $playDate)';
+  final _this = this as QuizInfo;
+  return 'QuizInfo(answer: ${_this.answer}, maxAnswer: ${_this.maxAnswer}, quizType: ${_this.quizType}, quizProcess: ${_this.quizProcess}, quizRange: ${_this.quizRange}, seedText: ${_this.seedText}, playDate: ${_this.playDate})';
 }
 
 
@@ -72,7 +79,7 @@ class _$QuizInfoCopyWithImpl<$Res>
 /// Create a copy of QuizInfo
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? answer = freezed,Object? maxAnswer = null,Object? quizType = freezed,Object? quizProcess = null,Object? quizRange = freezed,Object? seedText = freezed,Object? playDate = null,}) {
-  return _then(_self.copyWith(
+  return _then(QuizInfo(
 answer: freezed == answer ? _self.answer : answer // ignore: cast_nullable_to_non_nullable
 as Monster?,maxAnswer: null == maxAnswer ? _self.maxAnswer : maxAnswer // ignore: cast_nullable_to_non_nullable
 as int,quizType: freezed == quizType ? _self.quizType : quizType // ignore: cast_nullable_to_non_nullable
@@ -268,23 +275,25 @@ Map<String, dynamic> toJson() {
 }
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
+    properties
     ..add(DiagnosticsProperty('type', 'QuizInfo'))
     ..add(DiagnosticsProperty('answer', answer))..add(DiagnosticsProperty('maxAnswer', maxAnswer))..add(DiagnosticsProperty('quizType', quizType))..add(DiagnosticsProperty('quizProcess', quizProcess))..add(DiagnosticsProperty('quizRange', quizRange))..add(DiagnosticsProperty('seedText', seedText))..add(DiagnosticsProperty('playDate', playDate));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _QuizInfo&&(identical(other.answer, answer) || other.answer == answer)&&(identical(other.maxAnswer, maxAnswer) || other.maxAnswer == maxAnswer)&&(identical(other.quizType, quizType) || other.quizType == quizType)&&(identical(other.quizProcess, quizProcess) || other.quizProcess == quizProcess)&&(identical(other.quizRange, quizRange) || other.quizRange == quizRange)&&(identical(other.seedText, seedText) || other.seedText == seedText)&&(identical(other.playDate, playDate) || other.playDate == playDate));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _QuizInfo&&(identical(other.answer, answer) || other.answer == answer)&&(identical(other.maxAnswer, maxAnswer) || other.maxAnswer == maxAnswer)&&(identical(other.quizType, quizType) || other.quizType == quizType)&&(identical(other.quizProcess, quizProcess) || other.quizProcess == quizProcess)&&(identical(other.quizRange, quizRange) || other.quizRange == quizRange)&&(identical(other.seedText, seedText) || other.seedText == seedText)&&(identical(other.playDate, playDate) || other.playDate == playDate));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,answer,maxAnswer,quizType,quizProcess,quizRange,seedText,playDate);
+int get hashCode {
+    return Object.hash(runtimeType,answer,maxAnswer,quizType,quizProcess,quizRange,seedText,playDate);
+}
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'QuizInfo(answer: $answer, maxAnswer: $maxAnswer, quizType: $quizType, quizProcess: $quizProcess, quizRange: $quizRange, seedText: $seedText, playDate: $playDate)';
+    return 'QuizInfo(answer: $answer, maxAnswer: $maxAnswer, quizType: $quizType, quizProcess: $quizProcess, quizRange: $quizRange, seedText: $seedText, playDate: $playDate)';
 }
 
 

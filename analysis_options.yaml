@@ -6,10 +6,13 @@ analyzer:
     - "**/*.g.dart"
     - "**/*.freezed.dart"
     - "**/*.mocks.dart"
+    - build/**
+    - android/**
+    - ios/**
   errors:
     invalid_annotation_target: ignore
-  plugins:
-    - custom_lint
+plugins:
+  riverpod_lint: ^3.2.0
 linter:
   rules:
     - always_use_package_imports

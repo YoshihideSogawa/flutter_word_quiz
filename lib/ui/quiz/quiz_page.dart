@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:word_quiz/ui/quiz/app_colors.dart';
 import 'package:word_quiz/ui/quiz/daily/daily_quiz_page.dart';
 import 'package:word_quiz/ui/quiz/endless/endless_quiz_page.dart';
@@ -17,22 +17,26 @@ class QuizPage extends HookConsumerWidget {
         index: quizTypeIndex.value,
         children: const [DailyQuizPage(), EndlessQuizPage()],
       ),
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: quizTypeIndex.value,
-        onTap: (index) {
-          quizTypeIndex.value = index;
-        },
-        selectedItemColor: _selectedColor(quizTypeIndex.value),
-        items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.catching_pokemon_outlined),
-            label: 'きょうのもんだい',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.sentiment_very_satisfied),
-            label: 'いっぱいやる',
-          ),
-        ],
+      bottomNavigationBar: SafeArea(
+        top: false,
+        bottom: false,
+        child: BottomNavigationBar(
+          currentIndex: quizTypeIndex.value,
+          onTap: (index) {
+            quizTypeIndex.value = index;
+          },
+          selectedItemColor: _selectedColor(quizTypeIndex.value),
+          items: const [
+            BottomNavigationBarItem(
+              icon: Icon(Icons.catching_pokemon_outlined),
+              label: 'きょうのもんだい',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.sentiment_very_satisfied),
+              label: 'いっぱいやる',
+            ),
+          ],
+        ),
       ),
     );
   }

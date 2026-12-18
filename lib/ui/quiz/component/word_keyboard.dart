@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:word_quiz/logic/keyboard_checker.dart';
 import 'package:word_quiz/model/quiz_page_info.dart';
 import 'package:word_quiz/model/settings_input_type.dart';
@@ -112,7 +112,7 @@ class WordKeyboardState extends ConsumerState<WordKeyboard> {
     }
 
     final keyResultList = resultList.value;
-    if (inputType.valueOrNull == InputTypes.switching) {
+    if (inputType.value == InputTypes.switching) {
       return Stack(
         children: [
           if (widget.quizPageInfo.value.normalKeyboard)

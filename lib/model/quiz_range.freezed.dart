@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'quiz_range.dart';
@@ -9,6 +9,7 @@ part of 'quiz_range.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -27,23 +28,29 @@ $QuizRangeCopyWith<QuizRange> get copyWith => _$QuizRangeCopyWithImpl<QuizRange>
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  final _this = this as QuizRange;
   properties
     ..add(DiagnosticsProperty('type', 'QuizRange'))
-    ..add(DiagnosticsProperty('id', id))..add(DiagnosticsProperty('maxNo', maxNo))..add(DiagnosticsProperty('displayName', displayName));
+    ..add(DiagnosticsProperty('id', _this.id))..add(DiagnosticsProperty('maxNo', _this.maxNo))..add(DiagnosticsProperty('displayName', _this.displayName));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is QuizRange&&(identical(other.id, id) || other.id == id)&&(identical(other.maxNo, maxNo) || other.maxNo == maxNo)&&(identical(other.displayName, displayName) || other.displayName == displayName));
+  final _this = this as QuizRange;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is QuizRange&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.maxNo, _this.maxNo) || other.maxNo == _this.maxNo)&&(identical(other.displayName, _this.displayName) || other.displayName == _this.displayName));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,maxNo,displayName);
+int get hashCode {
+  final _this = this as QuizRange;
+  return Object.hash(runtimeType,_this.id,_this.maxNo,_this.displayName);
+}
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'QuizRange(id: $id, maxNo: $maxNo, displayName: $displayName)';
+  final _this = this as QuizRange;
+  return 'QuizRange(id: ${_this.id}, maxNo: ${_this.maxNo}, displayName: ${_this.displayName})';
 }
 
 
@@ -72,7 +79,7 @@ class _$QuizRangeCopyWithImpl<$Res>
 /// Create a copy of QuizRange
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? maxNo = null,Object? displayName = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(QuizRange(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int,maxNo: null == maxNo ? _self.maxNo : maxNo // ignore: cast_nullable_to_non_nullable
 as int,displayName: freezed == displayName ? _self.displayName : displayName // ignore: cast_nullable_to_non_nullable
@@ -236,23 +243,25 @@ Map<String, dynamic> toJson() {
 }
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
+    properties
     ..add(DiagnosticsProperty('type', 'QuizRange'))
     ..add(DiagnosticsProperty('id', id))..add(DiagnosticsProperty('maxNo', maxNo))..add(DiagnosticsProperty('displayName', displayName));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _QuizRange&&(identical(other.id, id) || other.id == id)&&(identical(other.maxNo, maxNo) || other.maxNo == maxNo)&&(identical(other.displayName, displayName) || other.displayName == displayName));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _QuizRange&&(identical(other.id, id) || other.id == id)&&(identical(other.maxNo, maxNo) || other.maxNo == maxNo)&&(identical(other.displayName, displayName) || other.displayName == displayName));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,id,maxNo,displayName);
+int get hashCode {
+    return Object.hash(runtimeType,id,maxNo,displayName);
+}
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'QuizRange(id: $id, maxNo: $maxNo, displayName: $displayName)';
+    return 'QuizRange(id: $id, maxNo: $maxNo, displayName: $displayName)';
 }
 
 

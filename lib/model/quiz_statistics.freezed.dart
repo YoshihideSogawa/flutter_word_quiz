@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'quiz_statistics.dart';
@@ -9,6 +9,7 @@ part of 'quiz_statistics.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 
@@ -27,23 +28,29 @@ $QuizStatisticsCopyWith<QuizStatistics> get copyWith => _$QuizStatisticsCopyWith
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  final _this = this as QuizStatistics;
   properties
     ..add(DiagnosticsProperty('type', 'QuizStatistics'))
-    ..add(DiagnosticsProperty('clearCount', clearCount))..add(DiagnosticsProperty('currentChain', currentChain))..add(DiagnosticsProperty('lastChain', lastChain))..add(DiagnosticsProperty('maxChain', maxChain))..add(DiagnosticsProperty('playCount', playCount));
+    ..add(DiagnosticsProperty('clearCount', _this.clearCount))..add(DiagnosticsProperty('currentChain', _this.currentChain))..add(DiagnosticsProperty('lastChain', _this.lastChain))..add(DiagnosticsProperty('maxChain', _this.maxChain))..add(DiagnosticsProperty('playCount', _this.playCount));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is QuizStatistics&&(identical(other.clearCount, clearCount) || other.clearCount == clearCount)&&(identical(other.currentChain, currentChain) || other.currentChain == currentChain)&&(identical(other.lastChain, lastChain) || other.lastChain == lastChain)&&(identical(other.maxChain, maxChain) || other.maxChain == maxChain)&&(identical(other.playCount, playCount) || other.playCount == playCount));
+  final _this = this as QuizStatistics;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is QuizStatistics&&(identical(other.clearCount, _this.clearCount) || other.clearCount == _this.clearCount)&&(identical(other.currentChain, _this.currentChain) || other.currentChain == _this.currentChain)&&(identical(other.lastChain, _this.lastChain) || other.lastChain == _this.lastChain)&&(identical(other.maxChain, _this.maxChain) || other.maxChain == _this.maxChain)&&(identical(other.playCount, _this.playCount) || other.playCount == _this.playCount));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,clearCount,currentChain,lastChain,maxChain,playCount);
+int get hashCode {
+  final _this = this as QuizStatistics;
+  return Object.hash(runtimeType,_this.clearCount,_this.currentChain,_this.lastChain,_this.maxChain,_this.playCount);
+}
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'QuizStatistics(clearCount: $clearCount, currentChain: $currentChain, lastChain: $lastChain, maxChain: $maxChain, playCount: $playCount)';
+  final _this = this as QuizStatistics;
+  return 'QuizStatistics(clearCount: ${_this.clearCount}, currentChain: ${_this.currentChain}, lastChain: ${_this.lastChain}, maxChain: ${_this.maxChain}, playCount: ${_this.playCount})';
 }
 
 
@@ -72,7 +79,7 @@ class _$QuizStatisticsCopyWithImpl<$Res>
 /// Create a copy of QuizStatistics
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? clearCount = null,Object? currentChain = null,Object? lastChain = null,Object? maxChain = null,Object? playCount = null,}) {
-  return _then(_self.copyWith(
+  return _then(QuizStatistics(
 clearCount: null == clearCount ? _self.clearCount : clearCount // ignore: cast_nullable_to_non_nullable
 as int,currentChain: null == currentChain ? _self.currentChain : currentChain // ignore: cast_nullable_to_non_nullable
 as int,lastChain: null == lastChain ? _self.lastChain : lastChain // ignore: cast_nullable_to_non_nullable
@@ -240,23 +247,25 @@ Map<String, dynamic> toJson() {
 }
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
+    properties
     ..add(DiagnosticsProperty('type', 'QuizStatistics'))
     ..add(DiagnosticsProperty('clearCount', clearCount))..add(DiagnosticsProperty('currentChain', currentChain))..add(DiagnosticsProperty('lastChain', lastChain))..add(DiagnosticsProperty('maxChain', maxChain))..add(DiagnosticsProperty('playCount', playCount));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _QuizStatistics&&(identical(other.clearCount, clearCount) || other.clearCount == clearCount)&&(identical(other.currentChain, currentChain) || other.currentChain == currentChain)&&(identical(other.lastChain, lastChain) || other.lastChain == lastChain)&&(identical(other.maxChain, maxChain) || other.maxChain == maxChain)&&(identical(other.playCount, playCount) || other.playCount == playCount));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _QuizStatistics&&(identical(other.clearCount, clearCount) || other.clearCount == clearCount)&&(identical(other.currentChain, currentChain) || other.currentChain == currentChain)&&(identical(other.lastChain, lastChain) || other.lastChain == lastChain)&&(identical(other.maxChain, maxChain) || other.maxChain == maxChain)&&(identical(other.playCount, playCount) || other.playCount == playCount));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,clearCount,currentChain,lastChain,maxChain,playCount);
+int get hashCode {
+    return Object.hash(runtimeType,clearCount,currentChain,lastChain,maxChain,playCount);
+}
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'QuizStatistics(clearCount: $clearCount, currentChain: $currentChain, lastChain: $lastChain, maxChain: $maxChain, playCount: $playCount)';
+    return 'QuizStatistics(clearCount: $clearCount, currentChain: $currentChain, lastChain: $lastChain, maxChain: $maxChain, playCount: $playCount)';
 }
 
 

@@ -26,6 +26,8 @@ class InputTypeRepository extends _$InputTypeRepository {
   Future<void> updateInputType(InputTypes inputType) async {
     final settingsBox = await ref.read(hiveBoxProvider(settingsBoxName).future);
     await settingsBox.put(inputTypeKey, inputType.index);
-    ref.invalidateSelf();
+    if (ref.mounted) {
+      ref.invalidateSelf();
+    }
   }
 }

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:word_quiz/ui/quiz/component/quit_quiz_dialog.dart';
 
 void main() {

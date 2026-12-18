@@ -1,6 +1,6 @@
 // coverage:ignore-file
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:word_quiz/constant/box_names.dart';
@@ -26,5 +26,5 @@ Future<void> main() async {
     DeviceOrientation.portraitDown,
   ]);
 
-  runApp(const ProviderScope(child: WordQuiz()));
+  runApp(ProviderScope(retry: (_, _) => null, child: const WordQuiz()));
 }

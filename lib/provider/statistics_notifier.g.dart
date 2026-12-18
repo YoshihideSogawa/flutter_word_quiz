@@ -6,182 +6,104 @@ part of 'statistics_notifier.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$statisticsNotifierHash() =>
-    r'77bd9577c030d2ed346a4d1b61a3d7edfcb02ec8';
-
-/// Copied from Dart SDK
-class _SystemHash {
-  _SystemHash._();
-
-  static int combine(int hash, int value) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + value);
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x0007ffff & hash) << 10));
-    return hash ^ (hash >> 6);
-  }
-
-  static int finish(int hash) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x03ffffff & hash) << 3));
-    // ignore: parameter_assignments
-    hash = hash ^ (hash >> 11);
-    return 0x1fffffff & (hash + ((0x00003fff & hash) << 15));
-  }
-}
-
-abstract class _$StatisticsNotifier
-    extends BuildlessAutoDisposeAsyncNotifier<QuizStatistics> {
-  late final QuizTypes quizType;
-
-  FutureOr<QuizStatistics> build(QuizTypes quizType);
-}
-
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 /// 統計情報の処理を行います。
-///
-/// Copied from [StatisticsNotifier].
+
 @ProviderFor(StatisticsNotifier)
-const statisticsNotifierProvider = StatisticsNotifierFamily();
+final statisticsNotifierProvider = StatisticsNotifierFamily._();
 
 /// 統計情報の処理を行います。
-///
-/// Copied from [StatisticsNotifier].
-class StatisticsNotifierFamily extends Family<AsyncValue<QuizStatistics>> {
+final class StatisticsNotifierProvider
+    extends $AsyncNotifierProvider<StatisticsNotifier, QuizStatistics> {
   /// 統計情報の処理を行います。
-  ///
-  /// Copied from [StatisticsNotifier].
-  const StatisticsNotifierFamily();
+  StatisticsNotifierProvider._({
+    required StatisticsNotifierFamily super.from,
+    required QuizTypes super.argument,
+  }) : super(
+         retry: null,
+         name: r'statisticsNotifierProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
-  /// 統計情報の処理を行います。
-  ///
-  /// Copied from [StatisticsNotifier].
-  StatisticsNotifierProvider call(QuizTypes quizType) {
-    return StatisticsNotifierProvider(quizType);
+  @override
+  String debugGetCreateSourceHash() => _$statisticsNotifierHash();
+
+  @override
+  String toString() {
+    return r'statisticsNotifierProvider'
+        ''
+        '($argument)';
   }
 
+  @$internal
   @override
-  StatisticsNotifierProvider getProviderOverride(
-    covariant StatisticsNotifierProvider provider,
-  ) {
-    return call(provider.quizType);
-  }
-
-  static const Iterable<ProviderOrFamily>? _dependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
-
-  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
-      _allTransitiveDependencies;
-
-  @override
-  String? get name => r'statisticsNotifierProvider';
-}
-
-/// 統計情報の処理を行います。
-///
-/// Copied from [StatisticsNotifier].
-class StatisticsNotifierProvider
-    extends
-        AutoDisposeAsyncNotifierProviderImpl<
-          StatisticsNotifier,
-          QuizStatistics
-        > {
-  /// 統計情報の処理を行います。
-  ///
-  /// Copied from [StatisticsNotifier].
-  StatisticsNotifierProvider(QuizTypes quizType)
-    : this._internal(
-        () => StatisticsNotifier()..quizType = quizType,
-        from: statisticsNotifierProvider,
-        name: r'statisticsNotifierProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$statisticsNotifierHash,
-        dependencies: StatisticsNotifierFamily._dependencies,
-        allTransitiveDependencies:
-            StatisticsNotifierFamily._allTransitiveDependencies,
-        quizType: quizType,
-      );
-
-  StatisticsNotifierProvider._internal(
-    super._createNotifier, {
-    required super.name,
-    required super.dependencies,
-    required super.allTransitiveDependencies,
-    required super.debugGetCreateSourceHash,
-    required super.from,
-    required this.quizType,
-  }) : super.internal();
-
-  final QuizTypes quizType;
-
-  @override
-  FutureOr<QuizStatistics> runNotifierBuild(
-    covariant StatisticsNotifier notifier,
-  ) {
-    return notifier.build(quizType);
-  }
-
-  @override
-  Override overrideWith(StatisticsNotifier Function() create) {
-    return ProviderOverride(
-      origin: this,
-      override: StatisticsNotifierProvider._internal(
-        () => create()..quizType = quizType,
-        from: from,
-        name: null,
-        dependencies: null,
-        allTransitiveDependencies: null,
-        debugGetCreateSourceHash: null,
-        quizType: quizType,
-      ),
-    );
-  }
-
-  @override
-  AutoDisposeAsyncNotifierProviderElement<StatisticsNotifier, QuizStatistics>
-  createElement() {
-    return _StatisticsNotifierProviderElement(this);
-  }
+  StatisticsNotifier create() => StatisticsNotifier();
 
   @override
   bool operator ==(Object other) {
-    return other is StatisticsNotifierProvider && other.quizType == quizType;
+    return other is StatisticsNotifierProvider && other.argument == argument;
   }
 
   @override
   int get hashCode {
-    var hash = _SystemHash.combine(0, runtimeType.hashCode);
-    hash = _SystemHash.combine(hash, quizType.hashCode);
-
-    return _SystemHash.finish(hash);
+    return argument.hashCode;
   }
 }
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-mixin StatisticsNotifierRef
-    on AutoDisposeAsyncNotifierProviderRef<QuizStatistics> {
-  /// The parameter `quizType` of this provider.
-  QuizTypes get quizType;
-}
+String _$statisticsNotifierHash() =>
+    r'ac1758712e05379f1d2d3312819de0a12c044405';
 
-class _StatisticsNotifierProviderElement
-    extends
-        AutoDisposeAsyncNotifierProviderElement<
+/// 統計情報の処理を行います。
+
+final class StatisticsNotifierFamily extends $Family
+    with
+        $ClassFamilyOverride<
           StatisticsNotifier,
-          QuizStatistics
-        >
-    with StatisticsNotifierRef {
-  _StatisticsNotifierProviderElement(super.provider);
+          AsyncValue<QuizStatistics>,
+          QuizStatistics,
+          FutureOr<QuizStatistics>,
+          QuizTypes
+        > {
+  StatisticsNotifierFamily._()
+    : super(
+        retry: null,
+        name: r'statisticsNotifierProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// 統計情報の処理を行います。
+
+  StatisticsNotifierProvider call(QuizTypes quizType) =>
+      StatisticsNotifierProvider._(argument: quizType, from: this);
 
   @override
-  QuizTypes get quizType => (origin as StatisticsNotifierProvider).quizType;
+  String toString() => r'statisticsNotifierProvider';
 }
 
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+/// 統計情報の処理を行います。
+
+abstract class _$StatisticsNotifier extends $AsyncNotifier<QuizStatistics> {
+  late final _$args = ref.$arg as QuizTypes;
+  QuizTypes get quizType => _$args;
+
+  FutureOr<QuizStatistics> build(QuizTypes quizType);
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<QuizStatistics>, QuizStatistics>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<QuizStatistics>, QuizStatistics>,
+              AsyncValue<QuizStatistics>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, () => build(_$args));
+  }
+}

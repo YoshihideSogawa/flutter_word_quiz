@@ -27,6 +27,8 @@ class QuizRangeRepository extends _$QuizRangeRepository {
   Future<void> updateQuizRange(QuizRange quizRange) async {
     final settingsBox = await ref.read(hiveBoxProvider(settingsBoxName).future);
     await settingsBox.put(quizRangeKey, quizRange.id);
-    ref.invalidateSelf();
+    if (ref.mounted) {
+      ref.invalidateSelf();
+    }
   }
 }

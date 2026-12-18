@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:word_quiz/model/word_input.dart';
 import 'package:word_quiz/ui/quiz/component/name_text.dart';
 

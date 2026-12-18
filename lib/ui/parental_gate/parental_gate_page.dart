@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:word_quiz/provider/parental_gate_page_notifier.dart';
 
 /// ペアレンタルゲートページです。(Apple用)
@@ -37,8 +37,9 @@ class ParentalGatePage extends HookConsumerWidget {
     final targetData = parentalGate.parentalGateDataList[answerNum.value - 1];
     return Scaffold(
       appBar: AppBar(title: const Text('ねんれいかくにん')),
-      body: Padding(
-        padding: const EdgeInsets.all(8),
+      body: SafeArea(
+        top: false,
+        minimum: const EdgeInsets.all(8),
         child: Center(
           child: Column(
             children: [
