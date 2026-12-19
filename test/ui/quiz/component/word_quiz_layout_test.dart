@@ -32,8 +32,14 @@ import '../../../mock/mock_box_data.dart';
 
 void main() {
   testWidgets('切り替えモード/Daily/started', (tester) async {
+    // 端末の切り欠きやシステムバーで画面の左右と下が使えない状態
     const padding = FakeViewPadding(left: 24, right: 28, bottom: 36);
-    tester.view.padding = padding;
+    tester.view
+      ..devicePixelRatio = 1
+      ..physicalSize = const Size(420, 600)
+      ..padding = padding;
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetPadding);
     const quizType = QuizTypes.daily;
     final quizPageInfo = ValueNotifier(
@@ -96,16 +102,16 @@ void main() {
     );
     final viewport = tester.getRect(scrollView);
     final screen = tester.getRect(find.byType(Scaffold));
-    final scale = tester.view.devicePixelRatio;
-    expect(viewport.left, closeTo(screen.left + padding.left / scale, 0.001));
-    expect(
-      viewport.right,
-      closeTo(screen.right - padding.right / scale, 0.001),
-    );
-    expect(
-      viewport.bottom,
-      closeTo(screen.bottom - padding.bottom / scale, 0.001),
-    );
+    expect(viewport.left, screen.left + padding.left);
+    expect(viewport.right, screen.right - padding.right);
+    expect(viewport.bottom, screen.bottom - padding.bottom);
+
+    // 横長の分割ウィンドウでも確定ボタンまでスクロールできることを確認
+    tester.view.physicalSize = const Size(1000, 320);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    await tester.ensureVisible(find.byType(EnterButton));
+    expect(find.byType(EnterButton).hitTestable(), findsOneWidget);
   });
 
   testWidgets('全表示/Daily/started', (tester) async {
@@ -615,5 +621,10 @@ void main() {
     expect(find.byType(QuizSelectionView), findsOneWidget);
     expect(find.byType(ResultView), findsOneWidget);
     expect(find.byType(QuizChangedView), findsOneWidget);
+
+    await tester.binding.setSurfaceSize(const Size(1000, 230));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
   });
 }

@@ -59,86 +59,107 @@ class WordQuizLayout extends HookConsumerWidget {
     // debugPrint('$quizType >>> ${quizInfo?.answer?.name}');
     return SafeArea(
       top: false,
-      child: Stack(
-        children: [
-          Column(
-            children: [
-              const SizedBox(height: 8),
-              WordNames(wordAnimation: wordAnimation),
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Column(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(
-                          left: 16,
-                          right: 16,
-                          top: 4,
-                        ),
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 752),
-                          child: Row(
-                            children: [
-                              if (inputType.value == InputTypes.switching)
-                                KeyboardSwitchButton(
-                                  quizPageInfo: quizPageInfo,
-                                ),
-                              const Spacer(flex: 2),
-                              if (_showAnswer(lazyQuizProcess.value))
-                                AnswerButton(quizPageInfo: quizPageInfo),
-                              if (_showRetire(lazyQuizProcess.value))
-                                RetireButton(
-                                  enabled: controlEnabled,
-                                  quizPageInfo: quizPageInfo,
-                                ),
-                              if (_showGiveUp(lazyQuizProcess.value, quizType))
-                                GiveUpButton(quizPageInfo: quizPageInfo),
-                              if (_showNextQuiz(
-                                lazyQuizProcess.value,
-                                quizType,
-                              ))
-                                const NextQuizButton(),
-                              if (_showRestart(lazyQuizProcess.value, quizType))
-                                RestartButton(quizPageInfo: quizPageInfo),
-                              if (_showResult(lazyQuizProcess.value, quizType))
-                                ResultButton(quizPageInfo: quizPageInfo),
-                              const Spacer(),
-                              DeleteButton(enabled: controlEnabled),
-                            ],
+      child: LayoutBuilder(
+        builder: (context, constraints) => Stack(
+          children: [
+            Column(
+              children: [
+                const SizedBox(height: 8),
+                WordNames(
+                  wordAnimation: wordAnimation,
+                  availableWidth: constraints.maxWidth,
+                  // 縦に短い画面でもキーをスクロールして操作できる高さを残す
+                  maxHeight: constraints.maxHeight / 2,
+                ),
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(
+                            left: 16,
+                            right: 16,
+                            top: 4,
+                          ),
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 752),
+                            child: Row(
+                              children: [
+                                if (inputType.value == InputTypes.switching)
+                                  KeyboardSwitchButton(
+                                    quizPageInfo: quizPageInfo,
+                                  ),
+                                const Spacer(flex: 2),
+                                if (_showAnswer(lazyQuizProcess.value))
+                                  AnswerButton(quizPageInfo: quizPageInfo),
+                                if (_showRetire(lazyQuizProcess.value))
+                                  RetireButton(
+                                    enabled: controlEnabled,
+                                    quizPageInfo: quizPageInfo,
+                                  ),
+                                if (_showGiveUp(
+                                  lazyQuizProcess.value,
+                                  quizType,
+                                ))
+                                  GiveUpButton(quizPageInfo: quizPageInfo),
+                                if (_showNextQuiz(
+                                  lazyQuizProcess.value,
+                                  quizType,
+                                ))
+                                  const NextQuizButton(),
+                                if (_showRestart(
+                                  lazyQuizProcess.value,
+                                  quizType,
+                                ))
+                                  RestartButton(quizPageInfo: quizPageInfo),
+                                if (_showResult(
+                                  lazyQuizProcess.value,
+                                  quizType,
+                                ))
+                                  ResultButton(quizPageInfo: quizPageInfo),
+                                const Spacer(),
+                                DeleteButton(enabled: controlEnabled),
+                              ],
+                            ),
                           ),
                         ),
-                      ),
-                      const SizedBox(height: 8),
-                      WordKeyboard(
-                        wordAnimation: wordAnimation,
-                        quizPageInfo: quizPageInfo,
-                      ),
-                      const SizedBox(height: 8),
-                      EnterButton(
-                        enabled: controlEnabled,
-                        quizPageInfo: quizPageInfo,
-                      ),
-                      const SizedBox(height: 24),
-                      const QuizFooterInfo(),
-                    ],
+                        const SizedBox(height: 8),
+                        WordKeyboard(
+                          wordAnimation: wordAnimation,
+                          quizPageInfo: quizPageInfo,
+                          availableWidth: constraints.maxWidth,
+                        ),
+                        const SizedBox(height: 8),
+                        EnterButton(
+                          enabled: controlEnabled,
+                          quizPageInfo: quizPageInfo,
+                        ),
+                        const SizedBox(height: 24),
+                        const QuizFooterInfo(),
+                      ],
+                    ),
                   ),
                 ),
-              ),
-            ],
-          ),
-          if (controlEnabled && quizPageInfo.value.showAnswer)
-            Positioned.fill(child: AnswerView(quizPageInfo: quizPageInfo)),
-          if (controlEnabled && quizPageInfo.value.showStatistics)
-            Positioned.fill(child: StatisticsView(quizPageInfo: quizPageInfo)),
-          if (quizPageInfo.value.showQuizSelection)
-            Positioned.fill(
-              child: QuizSelectionView(quizPageInfo: quizPageInfo),
+              ],
             ),
-          if (controlEnabled && quizPageInfo.value.showResult)
-            Positioned.fill(child: ResultView(quizPageInfo: quizPageInfo)),
-          if (quizPageInfo.value.showQuizChanged)
-            Positioned.fill(child: QuizChangedView(quizPageInfo: quizPageInfo)),
-        ],
+            if (controlEnabled && quizPageInfo.value.showAnswer)
+              Positioned.fill(child: AnswerView(quizPageInfo: quizPageInfo)),
+            if (controlEnabled && quizPageInfo.value.showStatistics)
+              Positioned.fill(
+                child: StatisticsView(quizPageInfo: quizPageInfo),
+              ),
+            if (quizPageInfo.value.showQuizSelection)
+              Positioned.fill(
+                child: QuizSelectionView(quizPageInfo: quizPageInfo),
+              ),
+            if (controlEnabled && quizPageInfo.value.showResult)
+              Positioned.fill(child: ResultView(quizPageInfo: quizPageInfo)),
+            if (quizPageInfo.value.showQuizChanged)
+              Positioned.fill(
+                child: QuizChangedView(quizPageInfo: quizPageInfo),
+              ),
+          ],
+        ),
       ),
     );
   }

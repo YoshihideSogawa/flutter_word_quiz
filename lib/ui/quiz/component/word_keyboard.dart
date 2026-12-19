@@ -21,6 +21,7 @@ class WordKeyboard extends StatefulHookConsumerWidget {
     super.key,
     required this.wordAnimation,
     required this.quizPageInfo,
+    this.availableWidth,
   });
 
   /// 入力文字のアニメーション中かどうか
@@ -29,10 +30,14 @@ class WordKeyboard extends StatefulHookConsumerWidget {
   /// [QuizPageInfo]
   final ValueNotifier<QuizPageInfo> quizPageInfo;
 
+  /// セーフエリアを考慮したキーボードの横幅
+  final double? availableWidth;
+
   @override
   WordKeyboardState createState() => WordKeyboardState();
 }
 
+/// キーボードのレイアウトとキーごとの判定結果を管理します。
 class WordKeyboardState extends ConsumerState<WordKeyboard> {
   /// キー同士のスペース
   static const double _keySpace = 4;
@@ -47,13 +52,10 @@ class WordKeyboardState extends ConsumerState<WordKeyboard> {
   Timer? _timer;
 
   @override
-  void didChangeDependencies() {
-    _keySize = _calcWordKeySize(context);
-    super.didChangeDependencies();
-  }
-
-  @override
   Widget build(BuildContext context) {
+    _keySize = _calcWordKeySize(
+      widget.availableWidth ?? MediaQuery.sizeOf(context).width,
+    );
     final quizType = QuizType.of(context).quizType;
     final inputType = ref.watch(inputTypeRepositoryProvider);
     final wordInputNotifier = ref.watch(wordInputNotifierProvider(quizType));
@@ -184,10 +186,12 @@ class WordKeyboardState extends ConsumerState<WordKeyboard> {
   }
 
   /// キー1文字のサイズを計算します。
-  static Size _calcWordKeySize(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
-    // 画面サイズから、左右端から確保したいパディングとキー同士のスペースを引く(横並びは10文字)
-    final preferredWidth = (screenWidth - _keySpace * 9 - 16) / 10;
+  static Size _calcWordKeySize(double availableWidth) {
+    // 表示幅から左右の余白とキー同士のスペースを引く(横並びは10文字)
+    final preferredWidth = max<double>(
+      0,
+      (availableWidth - _keySpace * 9 - 16) / 10,
+    );
     // 最大幅・高さを考慮して1文字の幅・高さを確定
     final width = min(_nameInputMaxSize.width, preferredWidth);
     final height = width * _nameInputMaxSize.height / _nameInputMaxSize.width;
