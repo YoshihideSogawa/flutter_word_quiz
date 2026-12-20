@@ -6,158 +6,82 @@ part of 'clear_quiz_data_repository.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$clearQuizDataHash() => r'8c7654d1c065bde5200874d6cd77fcfceda174ed';
-
-/// Copied from Dart SDK
-class _SystemHash {
-  _SystemHash._();
-
-  static int combine(int hash, int value) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + value);
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x0007ffff & hash) << 10));
-    return hash ^ (hash >> 6);
-  }
-
-  static int finish(int hash) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x03ffffff & hash) << 3));
-    // ignore: parameter_assignments
-    hash = hash ^ (hash >> 11);
-    return 0x1fffffff & (hash + ((0x00003fff & hash) << 15));
-  }
-}
-
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 /// 問題データを削除します。
-///
-/// Copied from [clearQuizData].
+
 @ProviderFor(clearQuizData)
-const clearQuizDataProvider = ClearQuizDataFamily();
+final clearQuizDataProvider = ClearQuizDataFamily._();
 
 /// 問題データを削除します。
-///
-/// Copied from [clearQuizData].
-class ClearQuizDataFamily extends Family<AsyncValue<void>> {
-  /// 問題データを削除します。
-  ///
-  /// Copied from [clearQuizData].
-  const ClearQuizDataFamily();
 
+final class ClearQuizDataProvider
+    extends $FunctionalProvider<AsyncValue<void>, void, FutureOr<void>>
+    with $FutureModifier<void>, $FutureProvider<void> {
   /// 問題データを削除します。
-  ///
-  /// Copied from [clearQuizData].
-  ClearQuizDataProvider call(QuizTypes quizType) {
-    return ClearQuizDataProvider(quizType);
+  ClearQuizDataProvider._({
+    required ClearQuizDataFamily super.from,
+    required QuizTypes super.argument,
+  }) : super(
+         retry: null,
+         name: r'clearQuizDataProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$clearQuizDataHash();
+
+  @override
+  String toString() {
+    return r'clearQuizDataProvider'
+        ''
+        '($argument)';
   }
 
+  @$internal
   @override
-  ClearQuizDataProvider getProviderOverride(
-    covariant ClearQuizDataProvider provider,
-  ) {
-    return call(provider.quizType);
-  }
-
-  static const Iterable<ProviderOrFamily>? _dependencies = null;
+  $FutureProviderElement<void> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
 
   @override
-  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
-
-  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
-      _allTransitiveDependencies;
-
-  @override
-  String? get name => r'clearQuizDataProvider';
-}
-
-/// 問題データを削除します。
-///
-/// Copied from [clearQuizData].
-class ClearQuizDataProvider extends AutoDisposeFutureProvider<void> {
-  /// 問題データを削除します。
-  ///
-  /// Copied from [clearQuizData].
-  ClearQuizDataProvider(QuizTypes quizType)
-    : this._internal(
-        (ref) => clearQuizData(ref as ClearQuizDataRef, quizType),
-        from: clearQuizDataProvider,
-        name: r'clearQuizDataProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$clearQuizDataHash,
-        dependencies: ClearQuizDataFamily._dependencies,
-        allTransitiveDependencies:
-            ClearQuizDataFamily._allTransitiveDependencies,
-        quizType: quizType,
-      );
-
-  ClearQuizDataProvider._internal(
-    super._createNotifier, {
-    required super.name,
-    required super.dependencies,
-    required super.allTransitiveDependencies,
-    required super.debugGetCreateSourceHash,
-    required super.from,
-    required this.quizType,
-  }) : super.internal();
-
-  final QuizTypes quizType;
-
-  @override
-  Override overrideWith(
-    FutureOr<void> Function(ClearQuizDataRef provider) create,
-  ) {
-    return ProviderOverride(
-      origin: this,
-      override: ClearQuizDataProvider._internal(
-        (ref) => create(ref as ClearQuizDataRef),
-        from: from,
-        name: null,
-        dependencies: null,
-        allTransitiveDependencies: null,
-        debugGetCreateSourceHash: null,
-        quizType: quizType,
-      ),
-    );
-  }
-
-  @override
-  AutoDisposeFutureProviderElement<void> createElement() {
-    return _ClearQuizDataProviderElement(this);
+  FutureOr<void> create(Ref ref) {
+    final argument = this.argument as QuizTypes;
+    return clearQuizData(ref, argument);
   }
 
   @override
   bool operator ==(Object other) {
-    return other is ClearQuizDataProvider && other.quizType == quizType;
+    return other is ClearQuizDataProvider && other.argument == argument;
   }
 
   @override
   int get hashCode {
-    var hash = _SystemHash.combine(0, runtimeType.hashCode);
-    hash = _SystemHash.combine(hash, quizType.hashCode);
-
-    return _SystemHash.finish(hash);
+    return argument.hashCode;
   }
 }
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-mixin ClearQuizDataRef on AutoDisposeFutureProviderRef<void> {
-  /// The parameter `quizType` of this provider.
-  QuizTypes get quizType;
-}
+String _$clearQuizDataHash() => r'4e3047277752540f5ce613ae5d9632ad9ec8e441';
 
-class _ClearQuizDataProviderElement
-    extends AutoDisposeFutureProviderElement<void>
-    with ClearQuizDataRef {
-  _ClearQuizDataProviderElement(super.provider);
+/// 問題データを削除します。
+
+final class ClearQuizDataFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<void>, QuizTypes> {
+  ClearQuizDataFamily._()
+    : super(
+        retry: null,
+        name: r'clearQuizDataProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// 問題データを削除します。
+
+  ClearQuizDataProvider call(QuizTypes quizType) =>
+      ClearQuizDataProvider._(argument: quizType, from: this);
 
   @override
-  QuizTypes get quizType => (origin as ClearQuizDataProvider).quizType;
+  String toString() => r'clearQuizDataProvider';
 }
-
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'parental_gate_page_info.dart';
@@ -9,6 +9,7 @@ part of 'parental_gate_page_info.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -24,23 +25,29 @@ $ParentalGatePageInfoCopyWith<ParentalGatePageInfo> get copyWith => _$ParentalGa
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  final _this = this as ParentalGatePageInfo;
   properties
     ..add(DiagnosticsProperty('type', 'ParentalGatePageInfo'))
-    ..add(DiagnosticsProperty('maxAnswerNum', maxAnswerNum))..add(DiagnosticsProperty('parentalGateDataList', parentalGateDataList));
+    ..add(DiagnosticsProperty('maxAnswerNum', _this.maxAnswerNum))..add(DiagnosticsProperty('parentalGateDataList', _this.parentalGateDataList));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ParentalGatePageInfo&&(identical(other.maxAnswerNum, maxAnswerNum) || other.maxAnswerNum == maxAnswerNum)&&const DeepCollectionEquality().equals(other.parentalGateDataList, parentalGateDataList));
+  final _this = this as ParentalGatePageInfo;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ParentalGatePageInfo&&(identical(other.maxAnswerNum, _this.maxAnswerNum) || other.maxAnswerNum == _this.maxAnswerNum)&&const DeepCollectionEquality().equals(other.parentalGateDataList, _this.parentalGateDataList));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,maxAnswerNum,const DeepCollectionEquality().hash(parentalGateDataList));
+int get hashCode {
+  final _this = this as ParentalGatePageInfo;
+  return Object.hash(runtimeType,_this.maxAnswerNum,const DeepCollectionEquality().hash(_this.parentalGateDataList));
+}
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'ParentalGatePageInfo(maxAnswerNum: $maxAnswerNum, parentalGateDataList: $parentalGateDataList)';
+  final _this = this as ParentalGatePageInfo;
+  return 'ParentalGatePageInfo(maxAnswerNum: ${_this.maxAnswerNum}, parentalGateDataList: ${_this.parentalGateDataList})';
 }
 
 
@@ -69,7 +76,7 @@ class _$ParentalGatePageInfoCopyWithImpl<$Res>
 /// Create a copy of ParentalGatePageInfo
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? maxAnswerNum = null,Object? parentalGateDataList = null,}) {
-  return _then(_self.copyWith(
+  return _then(ParentalGatePageInfo(
 maxAnswerNum: null == maxAnswerNum ? _self.maxAnswerNum : maxAnswerNum // ignore: cast_nullable_to_non_nullable
 as int,parentalGateDataList: null == parentalGateDataList ? _self.parentalGateDataList : parentalGateDataList // ignore: cast_nullable_to_non_nullable
 as List<ParentalGateData>,
@@ -213,7 +220,7 @@ return $default(_that.maxAnswerNum,_that.parentalGateDataList);case _:
 
 
 class _ParentalGatePageInfo with DiagnosticableTreeMixin implements ParentalGatePageInfo {
-  const _ParentalGatePageInfo({this.maxAnswerNum = 0, final  List<ParentalGateData> parentalGateDataList = const []}): _parentalGateDataList = parentalGateDataList;
+  const _ParentalGatePageInfo({this.maxAnswerNum = 0,  List<ParentalGateData> parentalGateDataList = const []}): _parentalGateDataList = parentalGateDataList;
   
 
 @override@JsonKey() final  int maxAnswerNum;
@@ -234,23 +241,25 @@ _$ParentalGatePageInfoCopyWith<_ParentalGatePageInfo> get copyWith => __$Parenta
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
+    properties
     ..add(DiagnosticsProperty('type', 'ParentalGatePageInfo'))
     ..add(DiagnosticsProperty('maxAnswerNum', maxAnswerNum))..add(DiagnosticsProperty('parentalGateDataList', parentalGateDataList));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ParentalGatePageInfo&&(identical(other.maxAnswerNum, maxAnswerNum) || other.maxAnswerNum == maxAnswerNum)&&const DeepCollectionEquality().equals(other._parentalGateDataList, _parentalGateDataList));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ParentalGatePageInfo&&(identical(other.maxAnswerNum, maxAnswerNum) || other.maxAnswerNum == maxAnswerNum)&&const DeepCollectionEquality().equals(other.parentalGateDataList, _parentalGateDataList));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,maxAnswerNum,const DeepCollectionEquality().hash(_parentalGateDataList));
+int get hashCode {
+    return Object.hash(runtimeType,maxAnswerNum,const DeepCollectionEquality().hash(_parentalGateDataList));
+}
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'ParentalGatePageInfo(maxAnswerNum: $maxAnswerNum, parentalGateDataList: $parentalGateDataList)';
+    return 'ParentalGatePageInfo(maxAnswerNum: $maxAnswerNum, parentalGateDataList: $parentalGateDataList)';
 }
 
 

@@ -1,5 +1,6 @@
-#bin/bash
+#!/bin/sh
+set -e
 
 fvm flutter pub get
 
-fvm flutter packages pub run build_runner build --delete-conflicting-outputs
+exec fvm dart run build_runner build

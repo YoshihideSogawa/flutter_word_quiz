@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:word_quiz/repository/app_property/parental_control_repository.dart';
 import 'package:word_quiz/ui/how_to_play/component/link_span.dart';
 
@@ -11,7 +11,7 @@ class ForDevelopersInfo extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final isParentalControl = ref
         .watch(parentalControlRepositoryProvider)
-        .valueOrNull;
+        .value;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

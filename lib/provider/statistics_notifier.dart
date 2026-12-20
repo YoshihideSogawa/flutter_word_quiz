@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:word_quiz/model/quiz_statistics.dart';
 import 'package:word_quiz/model/quiz_type.dart';
+import 'package:word_quiz/provider/keep_alive_during.dart';
 import 'package:word_quiz/repository/quiz/statistics_repository.dart';
 
 part 'statistics_notifier.g.dart';
@@ -19,64 +20,38 @@ class StatisticsNotifier extends _$StatisticsNotifier {
   }
 
   /// クイズ開始の情報を設定します。
-  Future<void> startQuiz() async {
-    // TODO(sogawa): quizInfoProviderの影響で一旦この処理を行う
-    await future;
-    final quizStatistics = state.value!.copyWith(
-      playCount: state.value!.playCount + 1,
-      currentChain: 0,
-    );
-
-    // Statisticsの保存
-    await ref
-        .read(statisticsRepositoryProvider(quizType).notifier)
-        .saveStatistics(quizStatistics);
-  }
+  Future<void> startQuiz() => _updateStatistics(
+    (current) =>
+        current.copyWith(playCount: current.playCount + 1, currentChain: 0),
+  );
 
   /// つぎのクイズ開始の情報を設定します。
-  Future<void> nextQuiz() async {
-    // TODO(sogawa): quizInfoProviderの影響で一旦この処理を行う
-    await future;
-    final quizStatistics = state.value!.copyWith(
-      playCount: state.value!.playCount + 1,
-    );
-
-    // Statisticsの保存
-    await ref
-        .read(statisticsRepositoryProvider(quizType).notifier)
-        .saveStatistics(quizStatistics);
-  }
+  Future<void> nextQuiz() => _updateStatistics(
+    (current) => current.copyWith(playCount: current.playCount + 1),
+  );
 
   /// クイズの成功を記録します。
-  Future<void> successQuiz() async {
-    // TODO(sogawa): quizInfoProviderの影響で一旦この処理を行う
-    await future;
-    final nextChain = state.value!.currentChain + 1;
-
-    final quizStatistics = state.value!.copyWith(
+  Future<void> successQuiz() => _updateStatistics((current) {
+    final nextChain = current.currentChain + 1;
+    return current.copyWith(
       currentChain: nextChain,
-      clearCount: state.value!.clearCount + 1,
-      maxChain: max(nextChain, state.value!.maxChain),
+      clearCount: current.clearCount + 1,
+      maxChain: max(nextChain, current.maxChain),
     );
-
-    // Statisticsの保存
-    await ref
-        .read(statisticsRepositoryProvider(quizType).notifier)
-        .saveStatistics(quizStatistics);
-  }
+  });
 
   /// クイズの終了を記録します。(失敗とおわりにするケース)
-  Future<void> finishQuiz() async {
-    // TODO(sogawa): quizInfoProviderの影響で一旦この処理を行う
-    await future;
-    final quizStatistics = state.value!.copyWith(
-      currentChain: 0,
-      lastChain: state.value!.currentChain,
-    );
+  Future<void> finishQuiz() => _updateStatistics(
+    (current) =>
+        current.copyWith(currentChain: 0, lastChain: current.currentChain),
+  );
 
-    // Statisticsの保存
+  Future<void> _updateStatistics(
+    QuizStatistics Function(QuizStatistics) update,
+  ) => ref.keepAliveDuring(() async {
+    await future;
     await ref
         .read(statisticsRepositoryProvider(quizType).notifier)
-        .saveStatistics(quizStatistics);
-  }
+        .saveStatistics(update(state.requireValue));
+  });
 }

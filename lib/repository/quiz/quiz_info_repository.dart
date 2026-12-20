@@ -32,7 +32,9 @@ class QuizInfoRepository extends _$QuizInfoRepository {
 
     final quizBox = await ref.read(hiveBoxProvider(quizType.boxName).future);
     await quizBox.put(quizInfoKey, jsonEncode(quizInfo));
-    ref.invalidateSelf();
+    if (ref.mounted) {
+      ref.invalidateSelf();
+    }
   }
 }
 

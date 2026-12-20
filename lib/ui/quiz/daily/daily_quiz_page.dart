@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:word_quiz/logic/quiz_info_utils.dart';
 import 'package:word_quiz/model/quiz_page_info.dart';
 import 'package:word_quiz/model/quiz_process_type.dart';
@@ -36,7 +36,7 @@ class DailyQuizPage extends HookConsumerWidget {
         }
 
         // きょうのもんだいが成功か失敗していたら統計画面を表示
-        final quizProcess = next.valueOrNull?.quizProcess;
+        final quizProcess = next.value?.quizProcess;
         if (quizProcess == QuizProcessType.success ||
             quizProcess == QuizProcessType.failure) {
           quizPageInfo.value = const QuizPageInfo(showStatistics: true);

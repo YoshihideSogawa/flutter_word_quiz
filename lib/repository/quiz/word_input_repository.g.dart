@@ -6,176 +6,104 @@ part of 'word_input_repository.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$wordInputRepositoryHash() =>
-    r'f5c016b976a80f3b47007a45370fa10b96e31c76';
-
-/// Copied from Dart SDK
-class _SystemHash {
-  _SystemHash._();
-
-  static int combine(int hash, int value) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + value);
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x0007ffff & hash) << 10));
-    return hash ^ (hash >> 6);
-  }
-
-  static int finish(int hash) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x03ffffff & hash) << 3));
-    // ignore: parameter_assignments
-    hash = hash ^ (hash >> 11);
-    return 0x1fffffff & (hash + ((0x00003fff & hash) << 15));
-  }
-}
-
-abstract class _$WordInputRepository
-    extends BuildlessAutoDisposeAsyncNotifier<WordInput?> {
-  late final QuizTypes quizType;
-
-  FutureOr<WordInput?> build(QuizTypes quizType);
-}
-
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 /// 回答の入力データを扱います。
-///
-/// Copied from [WordInputRepository].
+
 @ProviderFor(WordInputRepository)
-const wordInputRepositoryProvider = WordInputRepositoryFamily();
+final wordInputRepositoryProvider = WordInputRepositoryFamily._();
 
 /// 回答の入力データを扱います。
-///
-/// Copied from [WordInputRepository].
-class WordInputRepositoryFamily extends Family<AsyncValue<WordInput?>> {
+final class WordInputRepositoryProvider
+    extends $AsyncNotifierProvider<WordInputRepository, WordInput?> {
   /// 回答の入力データを扱います。
-  ///
-  /// Copied from [WordInputRepository].
-  const WordInputRepositoryFamily();
+  WordInputRepositoryProvider._({
+    required WordInputRepositoryFamily super.from,
+    required QuizTypes super.argument,
+  }) : super(
+         retry: null,
+         name: r'wordInputRepositoryProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
-  /// 回答の入力データを扱います。
-  ///
-  /// Copied from [WordInputRepository].
-  WordInputRepositoryProvider call(QuizTypes quizType) {
-    return WordInputRepositoryProvider(quizType);
+  @override
+  String debugGetCreateSourceHash() => _$wordInputRepositoryHash();
+
+  @override
+  String toString() {
+    return r'wordInputRepositoryProvider'
+        ''
+        '($argument)';
   }
 
+  @$internal
   @override
-  WordInputRepositoryProvider getProviderOverride(
-    covariant WordInputRepositoryProvider provider,
-  ) {
-    return call(provider.quizType);
-  }
-
-  static const Iterable<ProviderOrFamily>? _dependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
-
-  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
-      _allTransitiveDependencies;
-
-  @override
-  String? get name => r'wordInputRepositoryProvider';
-}
-
-/// 回答の入力データを扱います。
-///
-/// Copied from [WordInputRepository].
-class WordInputRepositoryProvider
-    extends
-        AutoDisposeAsyncNotifierProviderImpl<WordInputRepository, WordInput?> {
-  /// 回答の入力データを扱います。
-  ///
-  /// Copied from [WordInputRepository].
-  WordInputRepositoryProvider(QuizTypes quizType)
-    : this._internal(
-        () => WordInputRepository()..quizType = quizType,
-        from: wordInputRepositoryProvider,
-        name: r'wordInputRepositoryProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$wordInputRepositoryHash,
-        dependencies: WordInputRepositoryFamily._dependencies,
-        allTransitiveDependencies:
-            WordInputRepositoryFamily._allTransitiveDependencies,
-        quizType: quizType,
-      );
-
-  WordInputRepositoryProvider._internal(
-    super._createNotifier, {
-    required super.name,
-    required super.dependencies,
-    required super.allTransitiveDependencies,
-    required super.debugGetCreateSourceHash,
-    required super.from,
-    required this.quizType,
-  }) : super.internal();
-
-  final QuizTypes quizType;
-
-  @override
-  FutureOr<WordInput?> runNotifierBuild(
-    covariant WordInputRepository notifier,
-  ) {
-    return notifier.build(quizType);
-  }
-
-  @override
-  Override overrideWith(WordInputRepository Function() create) {
-    return ProviderOverride(
-      origin: this,
-      override: WordInputRepositoryProvider._internal(
-        () => create()..quizType = quizType,
-        from: from,
-        name: null,
-        dependencies: null,
-        allTransitiveDependencies: null,
-        debugGetCreateSourceHash: null,
-        quizType: quizType,
-      ),
-    );
-  }
-
-  @override
-  AutoDisposeAsyncNotifierProviderElement<WordInputRepository, WordInput?>
-  createElement() {
-    return _WordInputRepositoryProviderElement(this);
-  }
+  WordInputRepository create() => WordInputRepository();
 
   @override
   bool operator ==(Object other) {
-    return other is WordInputRepositoryProvider && other.quizType == quizType;
+    return other is WordInputRepositoryProvider && other.argument == argument;
   }
 
   @override
   int get hashCode {
-    var hash = _SystemHash.combine(0, runtimeType.hashCode);
-    hash = _SystemHash.combine(hash, quizType.hashCode);
-
-    return _SystemHash.finish(hash);
+    return argument.hashCode;
   }
 }
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-mixin WordInputRepositoryRef
-    on AutoDisposeAsyncNotifierProviderRef<WordInput?> {
-  /// The parameter `quizType` of this provider.
-  QuizTypes get quizType;
-}
+String _$wordInputRepositoryHash() =>
+    r'cf1bea7bf2e649f269bdfdc8f9704f0a14067fbb';
 
-class _WordInputRepositoryProviderElement
-    extends
-        AutoDisposeAsyncNotifierProviderElement<WordInputRepository, WordInput?>
-    with WordInputRepositoryRef {
-  _WordInputRepositoryProviderElement(super.provider);
+/// 回答の入力データを扱います。
+
+final class WordInputRepositoryFamily extends $Family
+    with
+        $ClassFamilyOverride<
+          WordInputRepository,
+          AsyncValue<WordInput?>,
+          WordInput?,
+          FutureOr<WordInput?>,
+          QuizTypes
+        > {
+  WordInputRepositoryFamily._()
+    : super(
+        retry: null,
+        name: r'wordInputRepositoryProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// 回答の入力データを扱います。
+
+  WordInputRepositoryProvider call(QuizTypes quizType) =>
+      WordInputRepositoryProvider._(argument: quizType, from: this);
 
   @override
-  QuizTypes get quizType => (origin as WordInputRepositoryProvider).quizType;
+  String toString() => r'wordInputRepositoryProvider';
 }
 
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+/// 回答の入力データを扱います。
+
+abstract class _$WordInputRepository extends $AsyncNotifier<WordInput?> {
+  late final _$args = ref.$arg as QuizTypes;
+  QuizTypes get quizType => _$args;
+
+  FutureOr<WordInput?> build(QuizTypes quizType);
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<WordInput?>, WordInput?>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<WordInput?>, WordInput?>,
+              AsyncValue<WordInput?>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, () => build(_$args));
+  }
+}

@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:word_quiz/model/quiz_type.dart';
 import 'package:word_quiz/model/word_name_state.dart';
 import 'package:word_quiz/provider/word_input_notifier.dart';
@@ -12,15 +12,27 @@ import 'package:word_quiz/ui/quiz/component/quiz_type.dart';
 
 /// 入力した名前の一覧です。
 class WordNames extends StatefulHookConsumerWidget {
-  const WordNames({super.key, required this.wordAnimation});
+  const WordNames({
+    super.key,
+    required this.wordAnimation,
+    this.availableWidth,
+    this.maxHeight = double.infinity,
+  });
 
   /// 入力文字のアニメーション中かどうか
   final ValueNotifier<bool> wordAnimation;
+
+  /// セーフエリアを考慮した盤面の横幅
+  final double? availableWidth;
+
+  /// キーボードの表示領域を除いた盤面の最大高さ
+  final double maxHeight;
 
   @override
   WordNamesState createState() => WordNamesState();
 }
 
+/// 入力した名前の表示と判定結果のアニメーションを管理します。
 class WordNamesState extends ConsumerState<WordNames> {
   /// 文字数
   static const _wordLength = 5;
@@ -34,6 +46,9 @@ class WordNamesState extends ConsumerState<WordNames> {
   /// 文字1文字同士のスペース
   static const double _nameRowSpace = 2;
 
+  /// 名前の各行の下に入れる余白
+  static const double _rowBottomPadding = 2;
+
   /// 文字1文字の最大サイズ
   static const _nameTextMaxSize = Size(72, 64);
 
@@ -44,13 +59,11 @@ class WordNamesState extends ConsumerState<WordNames> {
   Timer? _timer;
 
   @override
-  void didChangeDependencies() {
-    _wordNameSize = _calcWordNameSize(context);
-    super.didChangeDependencies();
-  }
-
-  @override
   Widget build(BuildContext context) {
+    _wordNameSize = _calcWordNameSize(
+      widget.availableWidth ?? MediaQuery.sizeOf(context).width,
+      widget.maxHeight,
+    );
     final quizType = QuizType.of(context).quizType;
     ref.listen(wordInputNotifierProvider(quizType), (previous, next) {
       if (widget.wordAnimation.value) {
@@ -138,7 +151,7 @@ class WordNamesState extends ConsumerState<WordNames> {
 
     final wordsList = wordInput?.wordsList ?? [[]];
     return Padding(
-      padding: const EdgeInsets.only(bottom: 2),
+      padding: const EdgeInsets.only(bottom: _rowBottomPadding),
       child: Row(
         children: [
           for (var i = 0; i < _wordLength; i++)
@@ -171,14 +184,17 @@ class WordNamesState extends ConsumerState<WordNames> {
   }
 
   /// 1文字のサイズを計算します。
-  static Size _calcWordNameSize(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
-    // 画面サイズから、左右端から確保したいパディングと列同士のスペースを引く(横並びは10文字)
-    final preferredWidth =
-        (screenWidth - _wordRowSpace - 16 - _nameRowSpace * 8) / 10;
-    // 最大幅・高さを考慮して1文字の幅・高さを確定
+  static Size _calcWordNameSize(double availableWidth, double maxHeight) {
+    // 左右の余白と文字間のスペースを引いて、横10文字分の幅を求める
+    final preferredWidth = max<double>(
+      0,
+      (availableWidth - _wordRowSpace - 16 - _nameRowSpace * 8) / 10,
+    );
+    final aspectRatio = _nameTextMaxSize.aspectRatio;
     final width = min(_nameTextMaxSize.width, preferredWidth);
-    final height = width * _nameTextMaxSize.height / _nameTextMaxSize.width;
-    return Size(width, height);
+    // 高さが足りない場合は、文字枠の縦横比を維持して縮める
+    final maxRowHeight = max<double>(0, maxHeight / rowNum - _rowBottomPadding);
+    final height = min(width / aspectRatio, maxRowHeight);
+    return Size(height * aspectRatio, height);
   }
 }

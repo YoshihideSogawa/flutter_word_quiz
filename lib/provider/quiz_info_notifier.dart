@@ -10,6 +10,7 @@ import 'package:word_quiz/model/quiz_process_type.dart';
 import 'package:word_quiz/model/quiz_range.dart';
 import 'package:word_quiz/model/quiz_type.dart';
 import 'package:word_quiz/model/word_name_state.dart';
+import 'package:word_quiz/provider/keep_alive_during.dart';
 import 'package:word_quiz/provider/statistics_notifier.dart';
 import 'package:word_quiz/provider/word_input_notifier.dart';
 import 'package:word_quiz/repository/monster_list_repository.dart';
@@ -22,7 +23,7 @@ part 'quiz_info_notifier.g.dart';
 @riverpod
 class QuizInfoNotifier extends _$QuizInfoNotifier {
   @override
-  Future<QuizInfo> build(QuizTypes quizType) async {
+  Future<QuizInfo> build(QuizTypes quizType) => ref.keepAliveDuring(() async {
     var quizInfo = await ref.watch(quizInfoRepositoryProvider(quizType).future);
     if (quizInfo != null) {
       return quizInfo;
@@ -54,15 +55,15 @@ class QuizInfoNotifier extends _$QuizInfoNotifier {
         .read(quizInfoRepositoryProvider(quizType).notifier)
         .saveQuizInfo(quizInfo);
     return quizInfo;
-  }
+  });
 
   /// きょうのもんだいを自動的にリフレッシュします。
-  Future<bool> refreshDailyQuiz() async {
+  Future<bool> refreshDailyQuiz() => ref.keepAliveDuring(() async {
     if (quizType != QuizTypes.daily) {
       return false;
     }
 
-    if (state.valueOrNull == null) {
+    if (state.value == null) {
       return false;
     }
 
@@ -71,16 +72,15 @@ class QuizInfoNotifier extends _$QuizInfoNotifier {
       return false;
     }
 
-    state = AsyncValue.data(await _refreshDailyQuiz(state.value!));
+    await _refreshDailyQuiz(state.value!);
 
     return true;
-  }
+  });
 
   /// 自動的にきょうのもんだいが変わっていれば更新します。
-  Future<QuizInfo> _refreshDailyQuiz(QuizInfo quizInfo) async {
-    var newQuizInfo = quizInfo;
+  Future<void> _refreshDailyQuiz(QuizInfo quizInfo) async {
     final today = generateDate();
-    newQuizInfo = quizInfo.copyWith(
+    final newQuizInfo = quizInfo.copyWith(
       answer: await ref
           .read(monsterListRepositoryProvider.notifier)
           .pick(range: defaultQuizRange, seed: today),
@@ -100,24 +100,22 @@ class QuizInfoNotifier extends _$QuizInfoNotifier {
     await ref
         .read(quizInfoRepositoryProvider(quizType).notifier)
         .saveQuizInfo(newQuizInfo);
-
-    return newQuizInfo;
   }
 
   /// クイズを開始します。(いっぱいやるモードのみ使用)
-  Future<void> startQuiz(String seedText, QuizRange quizRange) async {
-    // 履歴情報の設定
-    await ref.read(statisticsNotifierProvider(quizType).notifier).startQuiz();
-    // 新しい答えを設定
-    await _updateAnswer(quizRange, seedText);
-    // 入力をリセット
-    await ref
-        .read(wordInputRepositoryProvider(quizType).notifier)
-        .clearWordInput();
-  }
+  Future<void> startQuiz(String seedText, QuizRange quizRange) =>
+      ref.keepAliveDuring(() async {
+        await future;
+        // 履歴情報の設定
+        await ref
+            .read(statisticsNotifierProvider(quizType).notifier)
+            .startQuiz();
+        // 新しい答えを設定
+        await _updateAnswer(quizRange, seedText);
+      });
 
   /// つぎのクイズを開始します。(いっぱいやるモードのみ使用)
-  Future<void> nextQuiz() async {
+  Future<void> nextQuiz() => ref.keepAliveDuring(() async {
     if (state.value?.quizRange == null) {
       return;
     }
@@ -130,39 +128,43 @@ class QuizInfoNotifier extends _$QuizInfoNotifier {
       state.value?.quizRange ?? defaultQuizRange,
       state.value?.seedText ?? '',
     );
-
-    // 入力をリセット
-    await ref
-        .read(wordInputRepositoryProvider(quizType).notifier)
-        .clearWordInput();
-  }
+  });
 
   /// 答えを設定します。(いっぱいやるモードのみ使用)
   Future<void> _updateAnswer(QuizRange quizRange, String seedText) async {
+    final container = ref.container;
+    final currentQuizType = quizType;
     // シードを生成
-    final statistics = await ref.read(
+    final statisticsSubscription = ref.listen(
       statisticsNotifierProvider(quizType).future,
+      (_, _) {},
     );
-    final seed = generateSeed(seedText, statistics.currentChain);
-    state = AsyncValue.data(
-      state.value!.copyWith(
-        answer: await ref
-            .read(monsterListRepositoryProvider.notifier)
-            .pick(range: quizRange, seed: seed),
-        quizRange: quizRange,
-        seedText: seedText,
-        quizProcess: QuizProcessType.started,
-      ),
+    final int seed;
+    try {
+      final statistics = await statisticsSubscription.read();
+      seed = generateSeed(seedText, statistics.currentChain);
+    } finally {
+      statisticsSubscription.close();
+    }
+    final quizInfo = (await future).copyWith(
+      answer: await container
+          .read(monsterListRepositoryProvider.notifier)
+          .pick(range: quizRange, seed: seed),
+      quizRange: quizRange,
+      seedText: seedText,
+      quizProcess: QuizProcessType.started,
     );
 
-    // QuizInfoの保存
-    await ref
-        .read(quizInfoRepositoryProvider(quizType).notifier)
-        .saveQuizInfo(state.value);
+    await container
+        .read(wordInputRepositoryProvider(currentQuizType).notifier)
+        .clearWordInput();
+    await container
+        .read(quizInfoRepositoryProvider(currentQuizType).notifier)
+        .saveQuizInfo(quizInfo);
   }
 
   /// 問題を終了します。
-  Future<void> quitQuiz() async {
+  Future<void> quitQuiz() => ref.keepAliveDuring(() async {
     await future;
 
     // 失敗を記録
@@ -176,15 +178,15 @@ class QuizInfoNotifier extends _$QuizInfoNotifier {
     await ref
         .read(quizInfoRepositoryProvider(quizType).notifier)
         .saveQuizInfo(state.value);
-  }
+  });
 
   /// クイズからリタイアします。
-  Future<void> retireQuiz() async {
+  Future<void> retireQuiz() => ref.keepAliveDuring(() async {
     await _failureProcess();
-  }
+  });
 
   /// QuizInfoの更新を行います。
-  Future<bool?> updateQuiz() async {
+  Future<bool?> updateQuiz() => ref.keepAliveDuring(() async {
     final wordInput = await ref.read(
       wordInputNotifierProvider(quizType).future,
     );
@@ -208,7 +210,7 @@ class QuizInfoNotifier extends _$QuizInfoNotifier {
     }
 
     return null;
-  }
+  });
 
   /// 正解時の処理を行います。
   Future<void> _successProcess() async {
@@ -250,5 +252,4 @@ const defaultMaxAnswer = 10;
 
 /// テスト用のMock
 @visibleForTesting
-class MockQuizInfoNotifier extends QuizInfoNotifier
-    with Mock {}
+class MockQuizInfoNotifier extends QuizInfoNotifier with Mock {}

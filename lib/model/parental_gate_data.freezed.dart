@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // coverage:ignore-file
-// ignore_for_file: type=lint
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'parental_gate_data.dart';
@@ -9,6 +9,7 @@ part of 'parental_gate_data.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
@@ -24,23 +25,29 @@ $ParentalGateDataCopyWith<ParentalGateData> get copyWith => _$ParentalGateDataCo
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
+  final _this = this as ParentalGateData;
   properties
     ..add(DiagnosticsProperty('type', 'ParentalGateData'))
-    ..add(DiagnosticsProperty('question', question))..add(DiagnosticsProperty('correct', correct))..add(DiagnosticsProperty('answerList', answerList));
+    ..add(DiagnosticsProperty('question', _this.question))..add(DiagnosticsProperty('correct', _this.correct))..add(DiagnosticsProperty('answerList', _this.answerList));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ParentalGateData&&(identical(other.question, question) || other.question == question)&&(identical(other.correct, correct) || other.correct == correct)&&const DeepCollectionEquality().equals(other.answerList, answerList));
+  final _this = this as ParentalGateData;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ParentalGateData&&(identical(other.question, _this.question) || other.question == _this.question)&&(identical(other.correct, _this.correct) || other.correct == _this.correct)&&const DeepCollectionEquality().equals(other.answerList, _this.answerList));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,question,correct,const DeepCollectionEquality().hash(answerList));
+int get hashCode {
+  final _this = this as ParentalGateData;
+  return Object.hash(runtimeType,_this.question,_this.correct,const DeepCollectionEquality().hash(_this.answerList));
+}
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'ParentalGateData(question: $question, correct: $correct, answerList: $answerList)';
+  final _this = this as ParentalGateData;
+  return 'ParentalGateData(question: ${_this.question}, correct: ${_this.correct}, answerList: ${_this.answerList})';
 }
 
 
@@ -69,7 +76,7 @@ class _$ParentalGateDataCopyWithImpl<$Res>
 /// Create a copy of ParentalGateData
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? question = freezed,Object? correct = freezed,Object? answerList = freezed,}) {
-  return _then(_self.copyWith(
+  return _then(ParentalGateData(
 question: freezed == question ? _self.question : question // ignore: cast_nullable_to_non_nullable
 as String?,correct: freezed == correct ? _self.correct : correct // ignore: cast_nullable_to_non_nullable
 as String?,answerList: freezed == answerList ? _self.answerList : answerList // ignore: cast_nullable_to_non_nullable
@@ -214,7 +221,7 @@ return $default(_that.question,_that.correct,_that.answerList);case _:
 
 
 class _ParentalGateData with DiagnosticableTreeMixin implements ParentalGateData {
-  const _ParentalGateData({this.question, this.correct, final  List<String>? answerList}): _answerList = answerList;
+  const _ParentalGateData({this.question, this.correct,  List<String>? answerList}): _answerList = answerList;
   
 
 @override final  String? question;
@@ -238,23 +245,25 @@ _$ParentalGateDataCopyWith<_ParentalGateData> get copyWith => __$ParentalGateDat
 
 @override
 void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-  properties
+    properties
     ..add(DiagnosticsProperty('type', 'ParentalGateData'))
     ..add(DiagnosticsProperty('question', question))..add(DiagnosticsProperty('correct', correct))..add(DiagnosticsProperty('answerList', answerList));
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ParentalGateData&&(identical(other.question, question) || other.question == question)&&(identical(other.correct, correct) || other.correct == correct)&&const DeepCollectionEquality().equals(other._answerList, _answerList));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ParentalGateData&&(identical(other.question, question) || other.question == question)&&(identical(other.correct, correct) || other.correct == correct)&&const DeepCollectionEquality().equals(other.answerList, _answerList));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,question,correct,const DeepCollectionEquality().hash(_answerList));
+int get hashCode {
+    return Object.hash(runtimeType,question,correct,const DeepCollectionEquality().hash(_answerList));
+}
 
 @override
 String toString({ DiagnosticLevel minLevel = DiagnosticLevel.info }) {
-  return 'ParentalGateData(question: $question, correct: $correct, answerList: $answerList)';
+    return 'ParentalGateData(question: $question, correct: $correct, answerList: $answerList)';
 }
 
 

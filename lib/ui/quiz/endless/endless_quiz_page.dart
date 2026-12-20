@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:word_quiz/model/quiz_page_info.dart';
 import 'package:word_quiz/model/quiz_type.dart';
 import 'package:word_quiz/provider/quiz_info_notifier.dart';
@@ -30,7 +30,7 @@ class EndlessQuizPage extends HookConsumerWidget {
       }
 
       // // 答えが決まっていない場合(初回起動時、データ削除時)
-      if (next.valueOrNull?.answer == null) {
+      if (next.value?.answer == null) {
         // いっぱいやるは自動的に開始する
         quizPageInfo.value = const QuizPageInfo(showQuizSelection: true);
       }

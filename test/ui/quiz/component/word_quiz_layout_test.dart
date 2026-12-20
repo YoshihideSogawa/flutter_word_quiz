@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:word_quiz/model/monster_series.dart';
 import 'package:word_quiz/model/quiz_info.dart';
 import 'package:word_quiz/model/quiz_page_info.dart';
@@ -32,6 +32,15 @@ import '../../../mock/mock_box_data.dart';
 
 void main() {
   testWidgets('切り替えモード/Daily/started', (tester) async {
+    // 端末の切り欠きやシステムバーで画面の左右と下が使えない状態
+    const padding = FakeViewPadding(left: 24, right: 28, bottom: 36);
+    tester.view
+      ..devicePixelRatio = 1
+      ..physicalSize = const Size(420, 600)
+      ..padding = padding;
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetPadding);
     const quizType = QuizTypes.daily;
     final quizPageInfo = ValueNotifier(
       const QuizPageInfo(normalKeyboard: false),
@@ -86,6 +95,23 @@ void main() {
     expect(find.byType(WordKeyboard), findsOneWidget);
     expect(find.byType(EnterButton), findsOneWidget);
     expect(find.byType(QuizFooterInfo), findsOneWidget);
+
+    final scrollView = find.descendant(
+      of: find.byType(WordQuizLayout),
+      matching: find.byType(SingleChildScrollView),
+    );
+    final viewport = tester.getRect(scrollView);
+    final screen = tester.getRect(find.byType(Scaffold));
+    expect(viewport.left, screen.left + padding.left);
+    expect(viewport.right, screen.right - padding.right);
+    expect(viewport.bottom, screen.bottom - padding.bottom);
+
+    // 横長の分割ウィンドウでも確定ボタンまでスクロールできることを確認
+    tester.view.physicalSize = const Size(1000, 320);
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    await tester.ensureVisible(find.byType(EnterButton));
+    expect(find.byType(EnterButton).hitTestable(), findsOneWidget);
   });
 
   testWidgets('全表示/Daily/started', (tester) async {
@@ -595,5 +621,10 @@ void main() {
     expect(find.byType(QuizSelectionView), findsOneWidget);
     expect(find.byType(ResultView), findsOneWidget);
     expect(find.byType(QuizChangedView), findsOneWidget);
+
+    await tester.binding.setSurfaceSize(const Size(1000, 230));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
   });
 }

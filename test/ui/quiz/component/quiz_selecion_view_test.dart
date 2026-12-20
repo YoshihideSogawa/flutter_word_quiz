@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:word_quiz/model/monster_series.dart';
 import 'package:word_quiz/model/quiz_page_info.dart';
 import 'package:word_quiz/model/quiz_type.dart';
@@ -107,7 +107,10 @@ void main() {
   });
 
   testWidgets('スタートのタップ', (tester) async {
-    final quizPageInfo = ValueNotifier(const QuizPageInfo());
+    final quizPageInfo = ValueNotifier(
+      const QuizPageInfo(showQuizSelection: true),
+    );
+    final quizData = quizOverrideAndBox(quizType: QuizTypes.endless);
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -115,11 +118,11 @@ void main() {
             FakeMonsterListRepository.new,
           ),
           settingsOverride(quizRange: xy),
-          quizOverride(quizType: QuizTypes.daily),
+          quizData.override,
         ],
         child: MaterialApp(
           home: QuizType(
-            quizType: QuizTypes.daily,
+            quizType: QuizTypes.endless,
             child: Scaffold(
               body: QuizSelectionView(quizPageInfo: quizPageInfo),
             ),
@@ -134,5 +137,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(quizPageInfo.value.showQuizSelection, false);
+    expect(parseQuizInfo(quizData.box)?.seedText, 'フシギダネ');
   });
 }

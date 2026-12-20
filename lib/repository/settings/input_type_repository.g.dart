@@ -6,24 +6,55 @@ part of 'input_type_repository.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$inputTypeRepositoryHash() =>
-    r'6fc9ed44a984f7cffc862a62739f35ce3a01c7bb';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// 入力タイプの設定です。
+
+@ProviderFor(InputTypeRepository)
+final inputTypeRepositoryProvider = InputTypeRepositoryProvider._();
 
 /// 入力タイプの設定です。
-///
-/// Copied from [InputTypeRepository].
-@ProviderFor(InputTypeRepository)
-final inputTypeRepositoryProvider =
-    AutoDisposeAsyncNotifierProvider<InputTypeRepository, InputTypes>.internal(
-      InputTypeRepository.new,
-      name: r'inputTypeRepositoryProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$inputTypeRepositoryHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+final class InputTypeRepositoryProvider
+    extends $AsyncNotifierProvider<InputTypeRepository, InputTypes> {
+  /// 入力タイプの設定です。
+  InputTypeRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'inputTypeRepositoryProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
-typedef _$InputTypeRepository = AutoDisposeAsyncNotifier<InputTypes>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+  @override
+  String debugGetCreateSourceHash() => _$inputTypeRepositoryHash();
+
+  @$internal
+  @override
+  InputTypeRepository create() => InputTypeRepository();
+}
+
+String _$inputTypeRepositoryHash() =>
+    r'19637cfa5eba5433c933ee05133019627c3119e8';
+
+/// 入力タイプの設定です。
+
+abstract class _$InputTypeRepository extends $AsyncNotifier<InputTypes> {
+  FutureOr<InputTypes> build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<AsyncValue<InputTypes>, InputTypes>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<AsyncValue<InputTypes>, InputTypes>,
+              AsyncValue<InputTypes>,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}

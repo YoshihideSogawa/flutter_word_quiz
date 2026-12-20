@@ -1,0 +1,7 @@
+targets:
+  $default:
+    builders:
+      riverpod_generator:
+        options:
+          # コードを再生成しても既存のプロバイダー名を維持する
+          provider_name_strip_pattern: ''

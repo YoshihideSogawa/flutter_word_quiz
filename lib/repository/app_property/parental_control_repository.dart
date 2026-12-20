@@ -33,6 +33,8 @@ class ParentalControlRepository extends _$ParentalControlRepository {
       hiveBoxProvider(appPropertyBoxName).future,
     );
     await appPropertyBox.put(parentalControlKey, parentalControl);
-    ref.invalidateSelf();
+    if (ref.mounted) {
+      ref.invalidateSelf();
+    }
   }
 }

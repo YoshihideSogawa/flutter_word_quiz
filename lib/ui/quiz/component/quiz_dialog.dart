@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// 擬似的なダイアログを構成します。
 class QuizDialog extends StatelessWidget {
@@ -19,12 +19,19 @@ class QuizDialog extends StatelessWidget {
         width: double.infinity,
         height: double.infinity,
         child: Center(
-          child: GestureDetector(
-            key: const Key('quiz_dialog_content_gesture'),
-            onTap: () {
-              // 親のonTapが影響しないようにガード
-            },
-            child: child,
+          // 縦に短い画面でもダイアログの下にあるボタンまで操作できるようにする
+          child: SingleChildScrollView(
+            primary: false,
+            padding: const EdgeInsets.symmetric(vertical: 16),
+            child: Center(
+              child: GestureDetector(
+                key: const Key('quiz_dialog_content_gesture'),
+                onTap: () {
+                  // 親のonTapが影響しないようにガード
+                },
+                child: child,
+              ),
+            ),
           ),
         ),
       ),
