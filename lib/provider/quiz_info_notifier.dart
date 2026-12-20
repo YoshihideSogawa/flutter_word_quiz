@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:flutter/foundation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:word_quiz/logic/date_utils.dart';
@@ -11,7 +12,6 @@ import 'package:word_quiz/model/quiz_type.dart';
 import 'package:word_quiz/model/word_name_state.dart';
 import 'package:word_quiz/provider/keep_alive_during.dart';
 import 'package:word_quiz/provider/statistics_notifier.dart';
-import 'package:word_quiz/provider/word_input_notifier.dart';
 import 'package:word_quiz/repository/monster_list_repository.dart';
 import 'package:word_quiz/repository/quiz/quiz_info_repository.dart';
 import 'package:word_quiz/repository/quiz/word_input_repository.dart';
@@ -32,16 +32,16 @@ class QuizInfoNotifier extends _$QuizInfoNotifier {
     switch (quizType) {
       case QuizTypes.daily:
         // きょうのもんだいは自動的に開始する
-        final playDate = generateDate();
+        final today = clock.now();
         quizInfo = QuizInfo(
           quizType: quizType,
           maxAnswer: defaultMaxAnswer,
           answer: await ref
               .read(monsterListRepositoryProvider.notifier)
-              .pick(range: defaultQuizRange, seed: playDate),
+              .pickDaily(range: defaultQuizRange, date: today),
           quizProcess: QuizProcessType.started,
           quizRange: defaultQuizRange,
-          playDate: playDate,
+          playDate: generateDate(today),
         );
         await ref
             .read(statisticsNotifierProvider(quizType).notifier)
@@ -78,13 +78,13 @@ class QuizInfoNotifier extends _$QuizInfoNotifier {
 
   /// 自動的にきょうのもんだいが変わっていれば更新します。
   Future<void> _refreshDailyQuiz(QuizInfo quizInfo) async {
-    final today = generateDate();
+    final today = clock.now();
     final newQuizInfo = quizInfo.copyWith(
       answer: await ref
           .read(monsterListRepositoryProvider.notifier)
-          .pick(range: defaultQuizRange, seed: today),
+          .pickDaily(range: defaultQuizRange, date: today),
       quizProcess: QuizProcessType.started,
-      playDate: today,
+      playDate: generateDate(today),
     );
     // 入力のリセット・クイズの開始・最新データに保存
     await ref
@@ -115,7 +115,11 @@ class QuizInfoNotifier extends _$QuizInfoNotifier {
 
   /// つぎのクイズを開始します。(いっぱいやるモードのみ使用)
   Future<void> nextQuiz() => ref.keepAliveDuring(() async {
-    if (state.value?.quizRange == null) {
+    final current = await future;
+    final range = current.quizRange;
+    if (quizType != QuizTypes.endless ||
+        current.quizProcess != QuizProcessType.success ||
+        range == null) {
       return;
     }
 
@@ -124,13 +128,18 @@ class QuizInfoNotifier extends _$QuizInfoNotifier {
 
     // 新しい答えを設定
     await _updateAnswer(
-      state.value?.quizRange ?? defaultQuizRange,
-      state.value?.seedText ?? '',
+      range,
+      current.seedText ?? '',
+      previousId: current.answer?.id,
     );
   });
 
   /// 答えを設定します。(いっぱいやるモードのみ使用)
-  Future<void> _updateAnswer(QuizRange quizRange, String seedText) async {
+  Future<void> _updateAnswer(
+    QuizRange quizRange,
+    String seedText, {
+    int? previousId,
+  }) async {
     final container = ref.container;
     final currentQuizType = quizType;
     // シードを生成
@@ -148,7 +157,7 @@ class QuizInfoNotifier extends _$QuizInfoNotifier {
     final quizInfo = (await future).copyWith(
       answer: await container
           .read(monsterListRepositoryProvider.notifier)
-          .pick(range: quizRange, seed: seed),
+          .pick(range: quizRange, seed: seed, previousId: previousId),
       quizRange: quizRange,
       seedText: seedText,
       quizProcess: QuizProcessType.started,
@@ -181,64 +190,53 @@ class QuizInfoNotifier extends _$QuizInfoNotifier {
 
   /// クイズからリタイアします。
   Future<void> retireQuiz() => ref.keepAliveDuring(() async {
-    await _failureProcess();
+    final quizInfo = await future;
+    if (quizInfo.quizProcess == QuizProcessType.started) {
+      await _finishQuiz(quizInfo, QuizProcessType.failure);
+    }
   });
 
-  /// QuizInfoの更新を行います。
+  /// 保存された直近の回答でクイズの終了を判定します。
   Future<bool?> updateQuiz() => ref.keepAliveDuring(() async {
+    final quizInfo = await future;
+    if (quizInfo.quizProcess != QuizProcessType.started) {
+      return null;
+    }
     final wordInput = await ref.read(
-      wordInputNotifierProvider(quizType).future,
+      wordInputRepositoryProvider(quizType).future,
     );
+    if (wordInput == null || wordInput.inputIndex == 0) {
+      return null;
+    }
     final currentIndex = wordInput.inputIndex;
-    // 回答が1つでもある場合
-    if (currentIndex >= 1) {
-      final lastResultList = wordInput.wordsResultList[currentIndex - 1];
-      // 正答している場合
-      if (lastResultList != null &&
-          lastResultList.length == (state.value?.answer?.name.length ?? -1) &&
-          lastResultList.every((element) => element == WordNameState.match)) {
-        await _successProcess();
-        return true;
-      }
+    final lastResultList = wordInput.wordsResultList[currentIndex - 1];
+    if (lastResultList != null &&
+        lastResultList.length == quizInfo.answer?.name.length &&
+        lastResultList.every((element) => element == WordNameState.match)) {
+      await _finishQuiz(quizInfo, QuizProcessType.success);
+      return true;
     }
 
     // 最大回答数を超えている場合
-    if (state.value!.maxAnswer <= currentIndex) {
-      await _failureProcess();
+    if (quizInfo.maxAnswer <= currentIndex) {
+      await _finishQuiz(quizInfo, QuizProcessType.failure);
       return false;
     }
 
     return null;
   });
 
-  /// 正解時の処理を行います。
-  Future<void> _successProcess() async {
-    // 成功を記録
-    await ref.read(statisticsNotifierProvider(quizType).notifier).successQuiz();
-
-    state = AsyncValue.data(
-      state.value!.copyWith(quizProcess: QuizProcessType.success),
-    );
-
-    // QuizInfoの保存
+  /// 成績と問題を保存し、リポジトリの再読み込みで結果を反映します。
+  Future<void> _finishQuiz(QuizInfo quizInfo, QuizProcessType process) async {
+    final statistics = ref.read(statisticsNotifierProvider(quizType).notifier);
+    if (process == QuizProcessType.success) {
+      await statistics.successQuiz();
+    } else {
+      await statistics.finishQuiz();
+    }
     await ref
         .read(quizInfoRepositoryProvider(quizType).notifier)
-        .saveQuizInfo(state.value);
-  }
-
-  /// 失敗時の処理を行います。
-  Future<void> _failureProcess() async {
-    // 終了を記録
-    await ref.read(statisticsNotifierProvider(quizType).notifier).finishQuiz();
-
-    state = AsyncValue.data(
-      state.value!.copyWith(quizProcess: QuizProcessType.failure),
-    );
-
-    // QuizInfoの保存
-    await ref
-        .read(quizInfoRepositoryProvider(quizType).notifier)
-        .saveQuizInfo(state.value);
+        .saveQuizInfo(quizInfo.copyWith(quizProcess: process));
   }
 }
 

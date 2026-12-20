@@ -2,8 +2,6 @@ import 'dart:math';
 
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:word_quiz/model/quiz_page_info.dart';
-import 'package:word_quiz/model/quiz_type.dart';
 import 'package:word_quiz/provider/quiz_info_notifier.dart';
 import 'package:word_quiz/ui/quiz/component/quit_quiz_dialog.dart';
 import 'package:word_quiz/ui/quiz/component/quiz_control_frame.dart';
@@ -11,16 +9,9 @@ import 'package:word_quiz/ui/quiz/component/quiz_type.dart';
 
 /// リタイアボタンです。
 class RetireButton extends ConsumerWidget {
-  const RetireButton({
-    super.key,
-    this.enabled = true,
-    required this.quizPageInfo,
-  });
+  const RetireButton({super.key, this.enabled = true});
 
   final bool enabled;
-
-  /// [QuizPageInfo]
-  final ValueNotifier<QuizPageInfo> quizPageInfo;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -62,22 +53,8 @@ class RetireButton extends ConsumerWidget {
       label: 'あきらめますか？',
     );
 
-    if (result) {
+    if (result && context.mounted) {
       await ref.read(quizInfoNotifierProvider(quizType).notifier).retireQuiz();
-      // 回答>2秒待ち>結果を表示
-      quizPageInfo.value = quizPageInfo.value.copyWith(showAnswer: true);
-      await Future<void>.delayed(const Duration(milliseconds: 2000));
-      // TODO(sogawa): 恒久的にはquizInfoのinvalidateで自動的に表示するようにする
-      // TODO(sogawa): 暫定対応としてここで出し分ける
-      // 正解のケース
-      switch (quizType) {
-        case QuizTypes.daily:
-          quizPageInfo.value = quizPageInfo.value.copyWith(
-            showStatistics: true,
-          );
-        case QuizTypes.endless:
-          quizPageInfo.value = quizPageInfo.value.copyWith(showResult: true);
-      }
     }
   }
 }

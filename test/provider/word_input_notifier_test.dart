@@ -43,6 +43,56 @@ void main() {
     expect(wordInput, _wordInputTest);
   });
 
+  test('初期化中から入力・削除・確定を続けても順番どおりに保存される', () async {
+    const quizType = QuizTypes.daily;
+    final data = quizOverrideAndBox(
+      quizType: quizType,
+      quizInfo: QuizInfo(
+        quizProcess: QuizProcessType.started,
+        answer: monsterTestList.first,
+        maxAnswer: 10,
+      ),
+      wordInput: const WordInput(
+        wordsList: [
+          ['フ', 'シ'],
+        ],
+      ),
+    );
+    final container = ProviderContainer.test(
+      overrides: [
+        data.override,
+        monsterListRepositoryProvider.overrideWith(
+          FakeMonsterListRepository.new,
+        ),
+      ],
+    );
+    final notifier = container.read(
+      wordInputNotifierProvider(quizType).notifier,
+    );
+    final edits = Future.wait([
+      notifier.inputWord('ア'),
+      notifier.deleteWord(),
+      notifier.inputWord('ギ'),
+      notifier.inputWord('ダ'),
+      notifier.inputWord('ネ'),
+      notifier.inputWord('イ'),
+    ]);
+    final submit = notifier.submit();
+    final duplicate = notifier.submit();
+
+    await edits;
+    expect(await submit, SubmitResult.success);
+    expect(await duplicate, SubmitResult.skip);
+    final input = parseWordInput(data.box)!;
+    expect(input.wordsList, [
+      ['フ', 'シ', 'ギ', 'ダ', 'ネ'],
+      <String>[],
+    ]);
+    expect(input.inputIndex, 1);
+    expect(input.wordsResultList.single, everyElement(WordNameState.match));
+    expect(parseQuizStatistics(data.box)?.clearCount, 1);
+  });
+
   test('inputWord(複数文字入力)', () async {
     const quizType = QuizTypes.daily;
     final container = ProviderContainer(

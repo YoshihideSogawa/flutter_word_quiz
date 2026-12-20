@@ -3,96 +3,75 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:word_quiz/logic/date_utils.dart';
 import 'package:word_quiz/model/quiz_info.dart';
-import 'package:word_quiz/model/quiz_page_info.dart';
 import 'package:word_quiz/model/quiz_process_type.dart';
 import 'package:word_quiz/model/quiz_type.dart';
-import 'package:word_quiz/ui/quiz/component/quiz_type.dart';
-import 'package:word_quiz/ui/quiz/component/retire_button.dart';
+import 'package:word_quiz/ui/quiz/component/answer_view.dart';
+import 'package:word_quiz/ui/quiz/component/result_view.dart';
+import 'package:word_quiz/ui/quiz/component/statistics_view.dart';
+import 'package:word_quiz/ui/quiz/daily/daily_quiz_page.dart';
+import 'package:word_quiz/ui/quiz/endless/endless_quiz_page.dart';
 
 import '../../../mock/mock_box_data.dart';
 import '../../../mock/monster_test_list.dart';
 
 void main() {
-  testWidgets('RetireButton', (tester) async {
-    const quizType = QuizTypes.daily;
-    final quizPageInfo = ValueNotifier(const QuizPageInfo());
-    await tester.pumpWidget(
-      ProviderScope(
-        child: MaterialApp(
-          home: QuizType(
-            quizType: quizType,
-            child: Scaffold(body: RetireButton(quizPageInfo: quizPageInfo)),
-          ),
-        ),
-      ),
-    );
-
-    expect(find.byIcon(Icons.flag_outlined), findsOneWidget);
-  });
-
-  testWidgets('RetireButton(Tap)', (tester) async {
-    const quizType = QuizTypes.daily;
-    final quizPageInfo = ValueNotifier(const QuizPageInfo());
-    final quizInfo = QuizInfo(
-      answer: monsterTestList[0],
+  Future<OverrideAndBox> confirmRetire(
+    WidgetTester tester,
+    QuizTypes quizType,
+  ) async {
+    final data = quizOverrideAndBox(
       quizType: quizType,
-      quizProcess: QuizProcessType.started,
-      playDate: generateDate(),
+      quizInfo: QuizInfo(
+        answer: monsterTestList.first,
+        quizType: quizType,
+        quizProcess: QuizProcessType.started,
+        playDate: generateDate(),
+      ),
     );
-
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [quizOverride(quizType: quizType, quizInfo: quizInfo)],
+        overrides: [
+          data.override,
+          settingsOverride(),
+          appPropertyOverride(parentalControl: false),
+        ],
         child: MaterialApp(
-          home: QuizType(
-            quizType: quizType,
-            child: Scaffold(body: RetireButton(quizPageInfo: quizPageInfo)),
-          ),
+          home: quizType == QuizTypes.daily
+              ? const DailyQuizPage()
+              : const EndlessQuizPage(),
         ),
       ),
     );
-
     await tester.pumpAndSettle();
-
-    await tester.tap(find.byKey(const Key('retire_button')));
+    await tester.tap(find.byIcon(Icons.flag_outlined));
     await tester.pumpAndSettle();
     expect(find.text('あきらめますか？'), findsOneWidget);
     await tester.tap(find.text('はい'));
-    await tester.pumpAndSettle(const Duration(seconds: 5));
-
-    // print(quizPageInfo.value);
-    expect(quizPageInfo.value.showStatistics, isTrue);
-  });
-
-  testWidgets('RetireButton(Tap)', (tester) async {
-    const quizType = QuizTypes.endless;
-    final quizPageInfo = ValueNotifier(const QuizPageInfo());
-    final quizInfo = QuizInfo(
-      answer: monsterTestList[0],
-      quizType: quizType,
-      quizProcess: QuizProcessType.started,
-      playDate: generateDate(),
-    );
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [quizOverride(quizType: quizType, quizInfo: quizInfo)],
-        child: MaterialApp(
-          home: QuizType(
-            quizType: quizType,
-            child: Scaffold(body: RetireButton(quizPageInfo: quizPageInfo)),
-          ),
-        ),
-      ),
-    );
-
     await tester.pumpAndSettle();
+    expect(find.byType(AnswerView), findsOneWidget);
+    expect(find.byType(StatisticsView), findsNothing);
+    expect(find.byType(ResultView), findsNothing);
+    return data;
+  }
 
-    await tester.tap(find.byKey(const Key('retire_button')));
-    await tester.pumpAndSettle();
-    expect(find.text('あきらめますか？'), findsOneWidget);
-    await tester.tap(find.text('はい'));
-    await tester.pumpAndSettle(const Duration(seconds: 5));
+  for (final quizType in QuizTypes.values) {
+    testWidgets('$quizType リタイアすると答えのあとに成績を表示する', (tester) async {
+      final data = await confirmRetire(tester, quizType);
+      expect(parseQuizInfo(data.box)?.quizProcess, QuizProcessType.failure);
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pumpAndSettle();
+      expect(find.byType(AnswerView), findsNothing);
+      expect(
+        find.byType(quizType == QuizTypes.daily ? StatisticsView : ResultView),
+        findsOneWidget,
+      );
+    });
+  }
 
-    expect(quizPageInfo.value.showResult, isTrue);
+  testWidgets('答えの表示中にページを破棄したら結果表示の予約も解除する', (tester) async {
+    await confirmRetire(tester, QuizTypes.endless);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 3));
+    expect(tester.takeException(), isNull);
   });
 }

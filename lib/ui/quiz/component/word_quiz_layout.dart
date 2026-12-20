@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -36,27 +38,19 @@ class WordQuizLayout extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final quizType = QuizType.of(context).quizType;
-    // アニメーションに連動してQuizProcessを同期するための変数
-    final lazyQuizProcess = useState<QuizProcessType?>(null);
     final quizInfo = ref.watch(quizInfoNotifierProvider(quizType)).value;
     final inputType = ref.watch(inputTypeRepositoryProvider);
-    final wordAnimation = useState<bool>(false);
+    final wordAnimation = useState(false);
     final controlEnabled = !wordAnimation.value;
-    void wordAnimationCallback() {
-      // アニメーション中はquizProcessを同期しない
-      if (wordAnimation.value) {
-        return;
-      }
-      lazyQuizProcess.value = quizInfo?.quizProcess;
-    }
 
-    // quizProcessの初期設定
-    if (lazyQuizProcess.value == null ||
-        lazyQuizProcess.value != quizInfo?.quizProcess) {
-      wordAnimationCallback();
+    // 判定アニメーションが終わるまでボタンと結果表示を切り替えない。
+    final displayedProcess = useRef<QuizProcessType?>(null);
+    if (controlEnabled) {
+      displayedProcess.value = quizInfo?.quizProcess;
     }
-    wordAnimation.addListener(wordAnimationCallback);
-    // debugPrint('$quizType >>> ${quizInfo?.answer?.name}');
+    final process = displayedProcess.value;
+    _useQuizResult(context, quizType, process);
+
     return SafeArea(
       top: false,
       child: LayoutBuilder(
@@ -90,32 +84,17 @@ class WordQuizLayout extends HookConsumerWidget {
                                     quizPageInfo: quizPageInfo,
                                   ),
                                 const Spacer(flex: 2),
-                                if (_showAnswer(lazyQuizProcess.value))
+                                if (_showAnswer(process))
                                   AnswerButton(quizPageInfo: quizPageInfo),
-                                if (_showRetire(lazyQuizProcess.value))
-                                  RetireButton(
-                                    enabled: controlEnabled,
-                                    quizPageInfo: quizPageInfo,
-                                  ),
-                                if (_showGiveUp(
-                                  lazyQuizProcess.value,
-                                  quizType,
-                                ))
+                                if (_showRetire(process))
+                                  RetireButton(enabled: controlEnabled),
+                                if (_showGiveUp(process, quizType))
                                   GiveUpButton(quizPageInfo: quizPageInfo),
-                                if (_showNextQuiz(
-                                  lazyQuizProcess.value,
-                                  quizType,
-                                ))
+                                if (_showNextQuiz(process, quizType))
                                   const NextQuizButton(),
-                                if (_showRestart(
-                                  lazyQuizProcess.value,
-                                  quizType,
-                                ))
+                                if (_showRestart(process, quizType))
                                   RestartButton(quizPageInfo: quizPageInfo),
-                                if (_showResult(
-                                  lazyQuizProcess.value,
-                                  quizType,
-                                ))
+                                if (_showResult(process, quizType))
                                   ResultButton(quizPageInfo: quizPageInfo),
                                 const Spacer(),
                                 DeleteButton(enabled: controlEnabled),
@@ -130,10 +109,7 @@ class WordQuizLayout extends HookConsumerWidget {
                           availableWidth: constraints.maxWidth,
                         ),
                         const SizedBox(height: 8),
-                        EnterButton(
-                          enabled: controlEnabled,
-                          quizPageInfo: quizPageInfo,
-                        ),
+                        EnterButton(enabled: controlEnabled),
                         const SizedBox(height: 24),
                         const QuizFooterInfo(),
                       ],
@@ -164,11 +140,49 @@ class WordQuizLayout extends HookConsumerWidget {
     );
   }
 
+  /// 保存済みの結果を読み込んだときは除き、今回の終了時だけ表示します。
+  void _useQuizResult(
+    BuildContext context,
+    QuizTypes quizType,
+    QuizProcessType? process,
+  ) {
+    final previous = usePrevious(process);
+    useEffect(() {
+      if (previous != QuizProcessType.started ||
+          (process != QuizProcessType.success &&
+              process != QuizProcessType.failure)) {
+        return null;
+      }
+
+      void showResult() {
+        quizPageInfo.value = quizPageInfo.value.copyWith(
+          showAnswer: false,
+          showStatistics: quizType == QuizTypes.daily,
+          showResult: quizType == QuizTypes.endless,
+        );
+      }
+
+      Timer? timer;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!context.mounted) {
+          return;
+        }
+        if (process == QuizProcessType.failure) {
+          quizPageInfo.value = quizPageInfo.value.copyWith(showAnswer: true);
+          timer = Timer(const Duration(seconds: 2), showResult);
+        } else {
+          showResult();
+        }
+      });
+      return () => timer?.cancel();
+    }, [quizType, process, quizPageInfo]);
+  }
+
   /// 失敗時は答えの表示
   bool _showAnswer(QuizProcessType? quizProcess) =>
       quizProcess == QuizProcessType.failure;
 
-  /// 問題開始中でなければリタイアを表示
+  /// 問題の進行中はリタイアを表示
   bool _showRetire(QuizProcessType? quizProcess) =>
       quizProcess == QuizProcessType.started;
 
@@ -176,7 +190,7 @@ class WordQuizLayout extends HookConsumerWidget {
   bool _showGiveUp(QuizProcessType? quizProcess, QuizTypes quizType) =>
       quizType == QuizTypes.endless && quizProcess == QuizProcessType.success;
 
-  /// // いっぱいやるモードで正解している場合は「つぎのもんだい」を表示
+  /// いっぱいやるモードで正解している場合は「つぎへ」を表示
   bool _showNextQuiz(QuizProcessType? quizProcess, QuizTypes quizType) =>
       quizType == QuizTypes.endless && quizProcess == QuizProcessType.success;
 

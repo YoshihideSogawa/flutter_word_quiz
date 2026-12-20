@@ -2,9 +2,9 @@ import 'package:clock/clock.dart';
 import 'package:word_quiz/logic/filled_zero.dart';
 
 /// yyyyMMddの値を生成します。
-int generateDate() {
-  final now = clock.now();
-  return now.year * 10000 + now.month * 100 + now.day;
+int generateDate([DateTime? date]) {
+  final day = date ?? clock.now();
+  return day.year * 10000 + day.month * 100 + day.day;
 }
 
 /// 20220202を02/02 の形式に変換します。

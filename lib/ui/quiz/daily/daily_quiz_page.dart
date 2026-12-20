@@ -28,7 +28,7 @@ class DailyQuizPage extends HookConsumerWidget {
     // 初回読み込み時の処理
     ref.listen(quizInfoNotifierProvider(_quizType), (previous, next) {
       // 初回読み込み時
-      if (previous?.isLoading == true && next.hasValue) {
+      if (previous?.hasValue == false && next.hasValue) {
         // 日付が変わっている場合
 
         if (next.playDateChanged) {

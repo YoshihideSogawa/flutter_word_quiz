@@ -19,7 +19,10 @@ class FakeMonsterListRepository extends MonsterListRepository {
   }
 
   @override
-  Future<Monster> pick({QuizRange? range, int? seed}) async {
+  Future<Monster> pick({QuizRange? range, int? seed, int? previousId}) async {
+    if (range != null || seed != null) {
+      return super.pick(range: range, seed: seed, previousId: previousId);
+    }
     return monsterList?.first ?? monsterTestList.first;
   }
 }

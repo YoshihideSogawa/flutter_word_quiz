@@ -37,7 +37,7 @@ final class MonsterListRepositoryProvider
 }
 
 String _$monsterListRepositoryHash() =>
-    r'63b4115c27f51ae727757b1fcdaac788a527dd11';
+    r'1ad953bcdd45c3236b58598554472e7afe84e9bb';
 
 /// [Monster]データに関するRepositoryです。
 

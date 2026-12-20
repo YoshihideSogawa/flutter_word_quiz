@@ -2,7 +2,6 @@ import 'dart:math';
 
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:word_quiz/model/quiz_page_info.dart';
 import 'package:word_quiz/model/quiz_process_type.dart';
 import 'package:word_quiz/model/quiz_type.dart';
 import 'package:word_quiz/provider/quiz_info_notifier.dart';
@@ -12,28 +11,19 @@ import 'package:word_quiz/ui/quiz/component/quiz_type.dart';
 
 /// 入力確定ボタンです。
 class EnterButton extends ConsumerWidget {
-  const EnterButton({
-    super.key,
-    required this.enabled,
-    required this.quizPageInfo,
-  });
+  const EnterButton({super.key, required this.enabled});
 
   /// 有効かどうか
   final bool enabled;
-
-  /// [QuizPageInfo]
-  final ValueNotifier<QuizPageInfo> quizPageInfo;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final quizType = QuizType.of(context).quizType;
     final size = MediaQuery.of(context).size;
-    final wordInputNotifier = ref.watch(wordInputNotifierProvider(quizType));
     final quizInfo = ref.watch(quizInfoNotifierProvider(quizType));
     return Material(
       child: IntrinsicWidth(
         child: Ink(
-          // width: max(48, size.width * 0.1),
           height: max(28, size.height * 0.04),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(4),
@@ -41,7 +31,9 @@ class EnterButton extends ConsumerWidget {
           ),
           child: InkWell(
             key: const Key('enter_button_ink_well'),
-            onTap: wordInputNotifier.hasValue && quizInfo.hasValue && enabled
+            onTap:
+                enabled &&
+                    quizInfo.value?.quizProcess == QuizProcessType.started
                 ? () => _onTapEnter(context, ref, quizType)
                 : null,
             borderRadius: BorderRadius.circular(4),
@@ -71,60 +63,27 @@ class EnterButton extends ConsumerWidget {
     QuizTypes quizType,
   ) async {
     final state = ScaffoldMessenger.of(context);
-    // 問題が開始していない場合は無視
-    final quizInfo = ref.read(quizInfoNotifierProvider(quizType)).value;
-    if (quizInfo?.quizProcess != QuizProcessType.started) {
-      return;
-    }
-
     final result = await ref
         .read(wordInputNotifierProvider(quizType).notifier)
         .submit();
 
-    if (result == SubmitResult.noInput) {
-      _showSnackBar(state, 'ポケモンの なまえをいれてね');
-    } else if (result == SubmitResult.unknownMonster) {
-      _showSnackBar(state, 'そのポケモンはいません');
-    } else if (result == SubmitResult.success) {
-      if (!state.mounted) {
+    if (!context.mounted || !state.mounted) {
+      return;
+    }
+    switch (result) {
+      case SubmitResult.noInput:
+        _showSnackBar(state, 'ポケモンの なまえをいれてね');
+      case SubmitResult.unknownMonster:
+        _showSnackBar(state, 'そのポケモンはいません');
+      case SubmitResult.success:
+        state.hideCurrentSnackBar();
+      case SubmitResult.skip:
         return;
-      }
-
-      state.hideCurrentSnackBar();
-      // QuizInfoの更新
-      final result = await ref
-          .read(quizInfoNotifierProvider(quizType).notifier)
-          .updateQuiz();
-      if (result == null) {
-        return;
-      }
-
-      // 失敗時：回答>2秒待ち>結果を表示
-      if (!result) {
-        quizPageInfo.value = quizPageInfo.value.copyWith(showAnswer: true);
-        await Future<void>.delayed(const Duration(milliseconds: 2000));
-      }
-
-      // TODO(sogawa): 恒久的にはquizInfoの更新が終わってから表示するようにする
-      // TODO(sogawa): 暫定対応としてここで成功・失敗で出し分ける
-      // 正解のケース
-      switch (quizType) {
-        case QuizTypes.daily:
-          quizPageInfo.value = quizPageInfo.value.copyWith(
-            showStatistics: true,
-          );
-        case QuizTypes.endless:
-          quizPageInfo.value = quizPageInfo.value.copyWith(showResult: true);
-      }
     }
   }
 
   /// SnackBarを表示します。
   void _showSnackBar(ScaffoldMessengerState state, String text) {
-    if (!state.mounted) {
-      return;
-    }
-
     state
       ..hideCurrentSnackBar()
       ..showSnackBar(
