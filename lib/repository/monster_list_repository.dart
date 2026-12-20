@@ -1,9 +1,7 @@
 import 'dart:convert';
 import 'dart:math';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:mockito/mockito.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:word_quiz/model/monster.dart';
 import 'package:word_quiz/model/quiz_range.dart';
@@ -47,8 +45,3 @@ class MonsterListRepository extends _$MonsterListRepository {
     return targetMonsterList[pickedNo];
   }
 }
-
-/// テスト用のMock
-@visibleForTesting
-class MockMonsterListRepository extends MonsterListRepository
-    with Mock {}

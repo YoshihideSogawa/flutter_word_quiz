@@ -1,4 +1,3 @@
-import 'package:collection/collection.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:word_quiz/constant/box_names.dart';
 import 'package:word_quiz/model/settings_input_type.dart';
@@ -16,10 +15,10 @@ class InputTypeRepository extends _$InputTypeRepository {
       hiveBoxProvider(settingsBoxName).future,
     );
     final inputTypeId = settingsBox.get(inputTypeKey) as int?;
-    return InputTypes.values.firstWhereOrNull(
-          (element) => element.typeId == inputTypeId,
-        ) ??
-        InputTypes.switching;
+    return InputTypes.values.firstWhere(
+      (element) => element.typeId == inputTypeId,
+      orElse: () => InputTypes.switching,
+    );
   }
 
   /// 入力タイプを更新します。

@@ -3,7 +3,7 @@ import 'package:word_quiz/model/quiz_info.dart';
 import 'package:word_quiz/model/quiz_type.dart';
 import 'package:word_quiz/provider/quiz_info_notifier.dart';
 
-class FakeQuizInfoNotifier extends MockQuizInfoNotifier {
+class FakeQuizInfoNotifier extends QuizInfoNotifier {
   FakeQuizInfoNotifier({this.quizInfo, this.exception});
 
   @visibleForTesting

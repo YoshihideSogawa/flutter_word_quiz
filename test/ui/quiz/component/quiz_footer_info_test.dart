@@ -1,6 +1,6 @@
+import 'package:clock/clock.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:word_quiz/model/monster_series.dart';
 import 'package:word_quiz/model/quiz_info.dart';
@@ -13,30 +13,25 @@ import 'package:word_quiz/ui/quiz/component/quiz_type.dart';
 import '../../../mock/mock_box_data.dart';
 
 void main() {
-  testWidgets('Daily', (tester) async {
+  testWidgets('Dailyでは今日の日付をMM/ddで表示する', (tester) async {
     const quizType = QuizTypes.daily;
     const quizInfo = QuizInfo(quizRange: diamondPearl);
-    await tester.pumpWidget(
-      ProviderScope(
-        overrides: [
-          quizOverride(quizType: quizType, quizInfo: quizInfo),
-          // quizInfoProvider(quizType)
-          //     .overrideWith((ref) => fakeQuizInfoNotifier),
-        ],
-        child: const MaterialApp(
-          home: QuizType(
-            quizType: quizType,
-            child: Scaffold(body: QuizFooterInfo()),
+    await withClock(Clock.fixed(DateTime(2026, 2, 3)), () async {
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [quizOverride(quizType: quizType, quizInfo: quizInfo)],
+          child: const MaterialApp(
+            home: QuizType(
+              quizType: quizType,
+              child: Scaffold(body: QuizFooterInfo()),
+            ),
           ),
         ),
-      ),
-    );
+      );
+      await tester.pumpAndSettle();
+    });
 
-    await tester.pumpAndSettle();
-
-    final formatMMdd = DateFormat('MM/dd');
-    final dateLabel = formatMMdd.format(DateTime.now());
-    expect(find.text('$dateLabel のもんだい'), findsOneWidget);
+    expect(find.text('02/03 のもんだい'), findsOneWidget);
     expect(find.text('ダイヤモンド・パール'), findsOneWidget);
   });
 

@@ -5,7 +5,7 @@ import 'package:word_quiz/repository/monster_list_repository.dart';
 
 import 'monster_test_list.dart';
 
-class FakeMonsterListRepository extends MockMonsterListRepository {
+class FakeMonsterListRepository extends MonsterListRepository {
   FakeMonsterListRepository() : monsterList = null;
 
   FakeMonsterListRepository.withMonsterList(this.monsterList);

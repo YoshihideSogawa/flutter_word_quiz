@@ -1,8 +1,7 @@
-import 'package:clock/clock.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:word_quiz/logic/date_utils.dart';
 import 'package:word_quiz/model/quiz_process_type.dart';
 import 'package:word_quiz/model/quiz_type.dart';
 import 'package:word_quiz/provider/quiz_info_notifier.dart';
@@ -36,10 +35,8 @@ class QuizFooterInfo extends HookConsumerWidget {
       return const SizedBox.shrink();
     }
 
-    // TODO(sogawa): utilでやる
-    final formatMMdd = DateFormat('MM/dd');
-    final dateLabel = formatMMdd.format(clock.now());
-    return _decoratedContainer('$dateLabel のもんだい');
+    final dateLabel = parseDateText(generateDate());
+    return _decoratedContainer(dateLabel == null ? null : '$dateLabel のもんだい');
   }
 
   /// 連鎖数の表示を構築します。
@@ -53,9 +50,7 @@ class QuizFooterInfo extends HookConsumerWidget {
       return const SizedBox.shrink();
     }
 
-    final statistics = ref
-        .watch(statisticsNotifierProvider(quizType))
-        .value;
+    final statistics = ref.watch(statisticsNotifierProvider(quizType)).value;
     final String chainLabel;
     if (quizInfo?.quizProcess == QuizProcessType.quit ||
         quizInfo?.quizProcess == QuizProcessType.failure) {

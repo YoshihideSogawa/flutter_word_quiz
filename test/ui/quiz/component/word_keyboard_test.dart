@@ -1,4 +1,3 @@
-import 'package:collection/collection.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -161,9 +160,9 @@ void main() {
 
     // 1つ抽出してチェック
     final inputKeys = tester.widgetList<InputKey>(find.byType(InputKey));
-    final hitKey = inputKeys.firstWhereOrNull(
+    final hitKey = inputKeys.firstWhere(
       (element) => element.keyboardInfo == WordKeyboardInfo.notMatch,
     );
-    expect(hitKey?.text, 'フ');
+    expect(hitKey.text, 'フ');
   });
 }

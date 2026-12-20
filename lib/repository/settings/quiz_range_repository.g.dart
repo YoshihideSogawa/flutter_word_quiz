@@ -37,7 +37,7 @@ final class QuizRangeRepositoryProvider
 }
 
 String _$quizRangeRepositoryHash() =>
-    r'e50af69704d56d0d4c6cea435f32d65dcff4c9e1';
+    r'57c173bef70dd8ddcb52640b8003db97bfa2ae45';
 
 /// クイズの出題範囲の処理を行います。
 

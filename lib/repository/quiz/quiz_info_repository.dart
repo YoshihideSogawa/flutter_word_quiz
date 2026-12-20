@@ -1,7 +1,5 @@
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart';
-import 'package:mockito/mockito.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:word_quiz/model/quiz_info.dart';
 import 'package:word_quiz/model/quiz_type.dart';
@@ -37,7 +35,3 @@ class QuizInfoRepository extends _$QuizInfoRepository {
     }
   }
 }
-
-@visibleForTesting
-class MockQuizInfoRepository extends QuizInfoRepository
-    with Mock {}
