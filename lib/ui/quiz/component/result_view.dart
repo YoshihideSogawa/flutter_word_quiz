@@ -8,7 +8,6 @@ import 'package:word_quiz/model/quiz_statistics.dart';
 import 'package:word_quiz/model/quiz_type.dart';
 import 'package:word_quiz/provider/quiz_info_notifier.dart';
 import 'package:word_quiz/provider/statistics_notifier.dart';
-import 'package:word_quiz/ui/quiz/component/quit_quiz_dialog.dart';
 import 'package:word_quiz/ui/quiz/component/quiz_dialog.dart';
 import 'package:word_quiz/ui/quiz/component/quiz_type.dart';
 import 'package:word_quiz/ui/quiz/component/share_button.dart';
@@ -194,18 +193,15 @@ class _ActionButtons extends ConsumerWidget {
         children: [
           TextButton(
             onPressed: () async {
-              final result = await showQuitQuizDialog(
-                context: context,
-                label: 'おわりにしますか？',
-              );
-              if (result) {
-                await ref
-                    .read(quizInfoNotifierProvider(quizType).notifier)
-                    .quitQuiz();
-                quizPageInfo.value = quizPageInfo.value.copyWith(
-                  showResult: true,
-                );
+              if (!quizPageInfo.value.showResult) {
+                return;
               }
+              quizPageInfo.value = quizPageInfo.value.copyWith(
+                showResult: false,
+              );
+              await ref
+                  .read(quizInfoNotifierProvider(quizType).notifier)
+                  .quitQuiz();
             },
             child: const Text('おわる'),
           ),

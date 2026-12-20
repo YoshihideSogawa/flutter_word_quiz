@@ -149,29 +149,29 @@ void main() {
     expect(find.text('とじる'), findsOneWidget);
   });
 
-  testWidgets('おわるのタップ', (tester) async {
-    const quizType = QuizTypes.daily;
-    final quizPageInfo = ValueNotifier(const QuizPageInfo());
-    const quizInfo = QuizInfo(
-      quizProcess: QuizProcessType.success,
-      quizRange: diamondPearl,
-      seedText: 'フシギダネ',
+  testWidgets('正解後のおわるを1回押すと連鎖を終了して閉じる', (tester) async {
+    const quizType = QuizTypes.endless;
+    final quizPageInfo = ValueNotifier(const QuizPageInfo(showResult: true));
+    final data = quizOverrideAndBox(
+      quizType: quizType,
+      quizInfo: const QuizInfo(quizProcess: QuizProcessType.success),
+      statistics: const QuizStatistics(currentChain: 3, lastChain: 2),
     );
-    const quizStatistics = QuizStatistics(currentChain: 3, lastChain: 2);
 
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [
-          quizOverride(
-            quizType: quizType,
-            statistics: quizStatistics,
-            quizInfo: quizInfo,
-          ),
-        ],
+        overrides: [data.override],
         child: MaterialApp(
           home: QuizType(
             quizType: quizType,
-            child: Scaffold(body: ResultView(quizPageInfo: quizPageInfo)),
+            child: Scaffold(
+              body: ValueListenableBuilder<QuizPageInfo>(
+                valueListenable: quizPageInfo,
+                builder: (context, info, child) =>
+                    info.showResult ? child! : const SizedBox.shrink(),
+                child: ResultView(quizPageInfo: quizPageInfo),
+              ),
+            ),
           ),
         ),
       ),
@@ -181,9 +181,13 @@ void main() {
 
     await tester.tap(find.text('おわる'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('はい'));
-    await tester.pumpAndSettle();
-    expect(quizPageInfo.value.showResult, isTrue);
+
+    expect(find.text('おわりにしますか？'), findsNothing);
+    expect(find.byType(ResultView), findsNothing);
+    expect(parseQuizInfo(data.box)?.quizProcess, QuizProcessType.quit);
+    final statistics = parseQuizStatistics(data.box);
+    expect(statistics?.currentChain, 0);
+    expect(statistics?.lastChain, 3);
   });
 
   testWidgets('おわるのタップ', (tester) async {
