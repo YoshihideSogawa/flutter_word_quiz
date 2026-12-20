@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:hive/hive.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 
 class MockHiveBox<T> implements Box<T> {
   MockHiveBox({Map<dynamic, T>? initData}) : data = initData ?? {};

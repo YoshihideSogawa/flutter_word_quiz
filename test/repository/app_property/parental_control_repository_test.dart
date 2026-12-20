@@ -1,5 +1,5 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:word_quiz/constant/app_platform.dart';
 import 'package:word_quiz/repository/app_property/parental_control_repository.dart';
 

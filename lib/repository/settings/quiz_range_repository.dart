@@ -1,4 +1,3 @@
-import 'package:collection/collection.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:word_quiz/constant/box_names.dart';
 import 'package:word_quiz/model/monster_series.dart';
@@ -17,10 +16,10 @@ class QuizRangeRepository extends _$QuizRangeRepository {
       hiveBoxProvider(settingsBoxName).future,
     );
     final quizRangeId = settingsBox.get(quizRangeKey) as int?;
-    final quizRange = quizRangeList.firstWhereOrNull(
+    return quizRangeList.firstWhere(
       (element) => element.id == quizRangeId,
+      orElse: () => diamondPearl,
     );
-    return quizRange ?? diamondPearl;
   }
 
   /// 出題範囲を更新します。

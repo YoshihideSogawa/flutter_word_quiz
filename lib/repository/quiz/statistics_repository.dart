@@ -1,7 +1,5 @@
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart';
-import 'package:mockito/mockito.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:word_quiz/model/quiz_statistics.dart';
 import 'package:word_quiz/model/quiz_type.dart';
@@ -39,7 +37,3 @@ class StatisticsRepository extends _$StatisticsRepository {
     }
   }
 }
-
-@visibleForTesting
-class MockStatisticsRepository extends StatisticsRepository
-    with Mock {}

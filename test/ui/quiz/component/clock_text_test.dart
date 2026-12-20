@@ -1,32 +1,21 @@
-import 'package:fake_async/fake_async.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:clock/clock.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:word_quiz/ui/quiz/component/clock_text.dart';
 
 void main() {
-  testWidgets('ClockText(new RemainingTime)', (tester) async {
-    fakeAsync((fakeClock) {
-      tester.pumpWidget(
-        const ProviderScope(child: MaterialApp(home: ClockText())),
-      );
+  testWidgets('10秒経過すると残り時間が10秒減る', (tester) async {
+    final start = tester.binding.clock.now();
+    final initialTime = DateTime(2026, 2, 3, 23, 59, 45);
+    final testClock = Clock(
+      () => initialTime.add(tester.binding.clock.now().difference(start)),
+    );
+    await withClock(testClock, () async {
+      await tester.pumpWidget(const MaterialApp(home: ClockText()));
+      expect(find.text('00:00:15'), findsOneWidget);
 
-      // 初期時間
-      fakeClock.flushMicrotasks();
-      final textBefore = tester
-          .widget<Text>(find.byKey(const Key('clock_text')))
-          .data;
-
-      // 10秒経過
-      fakeClock.elapse(const Duration(seconds: 10));
-
-      tester.pump();
-      fakeClock.flushMicrotasks();
-
-      final textAfter = tester
-          .widget<Text>(find.byKey(const Key('clock_text')))
-          .data;
-      expect(textBefore != textAfter, isTrue);
+      await tester.pump(const Duration(seconds: 10));
+      expect(find.text('00:00:05'), findsOneWidget);
     });
   });
 }

@@ -1,5 +1,3 @@
-import 'package:flutter/foundation.dart';
-import 'package:mockito/mockito.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:word_quiz/model/splash_page_info.dart';
 import 'package:word_quiz/repository/app_property/already_launched_repository.dart';
@@ -24,8 +22,3 @@ class SplashPageNotifier extends _$SplashPageNotifier {
     return const SplashPageInfo(showRule: true);
   }
 }
-
-/// テスト用のMock
-@visibleForTesting
-class MockSplashPageNotifier extends SplashPageNotifier
-    with Mock {}

@@ -37,7 +37,7 @@ final class InputTypeRepositoryProvider
 }
 
 String _$inputTypeRepositoryHash() =>
-    r'19637cfa5eba5433c933ee05133019627c3119e8';
+    r'd262f5cafe4dd12d2bc0687e3bbf6fdbff93b4fb';
 
 /// 入力タイプの設定です。
 
